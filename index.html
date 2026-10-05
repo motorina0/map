@@ -7,8 +7,8 @@
     <meta name="description" content="Explore maps in five perspectives. SVG and Realistic views." />
     <title>map5</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="/map/assets/index-CI-QvKSg.js"></script>
-    <link rel="stylesheet" crossorigin href="/map/assets/index-DbqCU_Jo.css">
+    <script type="module" crossorigin src="/map/assets/index-CJjtVM7q.js"></script>
+    <link rel="stylesheet" crossorigin href="/map/assets/index-B3Hql1eF.css">
   </head>
   <body>
     <main id="app">
@@ -42,6 +42,12 @@
       </section>
       <section id="viewer" aria-label="Map viewer" hidden>
         <canvas id="map" tabindex="0" aria-label="Map. Drag to pan. Scroll or use plus and minus to zoom, brackets to rotate, and T for top view. Hover objects in the Realistic layer for file paths. Click or tap an object for editor details."></canvas>
+        <div id="corner-zoom-controls" role="group" aria-label="Explore map corners">
+          <button class="corner-zoom" data-zoom-corner="top-left" aria-label="Zoom toward top left corner" title="Zoom toward top left corner" hidden><svg viewBox="0 0 76 76" aria-hidden="true"><path d="M0 76L76 0"/></svg><span aria-hidden="true">+</span></button>
+          <button class="corner-zoom" data-zoom-corner="top-right" aria-label="Zoom toward top right corner" title="Zoom toward top right corner" hidden><svg viewBox="0 0 76 76" aria-hidden="true"><path d="M0 0L76 76"/></svg><span aria-hidden="true">+</span></button>
+          <button class="corner-zoom" data-zoom-corner="bottom-left" aria-label="Zoom toward bottom left corner" title="Zoom toward bottom left corner" hidden><svg viewBox="0 0 76 76" aria-hidden="true"><path d="M0 0L76 76"/></svg><span aria-hidden="true">+</span></button>
+          <button class="corner-zoom" data-zoom-corner="bottom-right" aria-label="Zoom toward bottom right corner" title="Zoom toward bottom right corner" hidden><svg viewBox="0 0 76 76" aria-hidden="true"><path d="M0 76L76 0"/></svg><span aria-hidden="true">+</span></button>
+        </div>
         <div id="object-tooltip" role="tooltip" hidden><strong></strong><span></span><code></code></div>
         <section id="artifact-dialog" role="dialog" aria-labelledby="artifact-title" hidden>
           <header class="artifact-header"><div><span class="artifact-type"></span><h2 id="artifact-title"></h2></div><button class="artifact-close" aria-label="Close artifact details">×</button></header>

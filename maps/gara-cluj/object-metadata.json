@@ -65,22 +65,6 @@
         "latitude": 46.7821166
       }
     },
-    "way-276472260": {
-      "sourceRef": "way/276472260",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Traian",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.592537,
-        "latitude": 46.7821197
-      }
-    },
     "way-276472521": {
       "sourceRef": "way/276472521",
       "tags": {
@@ -287,21 +271,6 @@
         "latitude": 46.7821679
       }
     },
-    "way-276472568": {
-      "sourceRef": "way/276472568",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5916293,
-        "latitude": 46.7821562
-      }
-    },
     "way-276472661": {
       "sourceRef": "way/276472661",
       "tags": {
@@ -315,37 +284,6 @@
       "location": {
         "longitude": 23.591044,
         "latitude": 46.7821897
-      }
-    },
-    "way-276472885": {
-      "sourceRef": "way/276472885",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5914379,
-        "latitude": 46.7822141
-      }
-    },
-    "way-276473262": {
-      "sourceRef": "way/276473262",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Traian",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5925496,
-        "latitude": 46.7822235
       }
     },
     "way-276472746": {
@@ -443,22 +381,6 @@
         "latitude": 46.7822401
       }
     },
-    "way-276472417": {
-      "sourceRef": "way/276472417",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Traian",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5920745,
-        "latitude": 46.7822654
-      }
-    },
     "way-275799143": {
       "sourceRef": "way/275799143",
       "tags": {
@@ -541,21 +463,6 @@
         "latitude": 46.7822804
       }
     },
-    "way-276473090": {
-      "sourceRef": "way/276473090",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5918899,
-        "latitude": 46.7823135
-      }
-    },
     "way-276162699": {
       "sourceRef": "way/276162699",
       "tags": {
@@ -597,36 +504,6 @@
         "latitude": 46.7823465
       }
     },
-    "way-276473013": {
-      "sourceRef": "way/276473013",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.591266,
-        "latitude": 46.782355
-      }
-    },
-    "way-276472851": {
-      "sourceRef": "way/276472851",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.591932,
-        "latitude": 46.7823542
-      }
-    },
     "way-276472257": {
       "sourceRef": "way/276472257",
       "tags": {
@@ -657,22 +534,6 @@
       "location": {
         "longitude": 23.590937,
         "latitude": 46.7823772
-      }
-    },
-    "way-276472829": {
-      "sourceRef": "way/276472829",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Traian",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5926761,
-        "latitude": 46.7824124
       }
     },
     "way-276473105": {
@@ -801,21 +662,6 @@
         "latitude": 46.782432
       }
     },
-    "way-276472507": {
-      "sourceRef": "way/276472507",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5916547,
-        "latitude": 46.7824578
-      }
-    },
     "way-276472733": {
       "sourceRef": "way/276472733",
       "tags": {
@@ -847,21 +693,6 @@
       "location": {
         "longitude": 23.5842741,
         "latitude": 46.7824762
-      }
-    },
-    "way-276473072": {
-      "sourceRef": "way/276473072",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5919459,
-        "latitude": 46.7824658
       }
     },
     "way-276472727": {
@@ -901,22 +732,6 @@
         "latitude": 46.7824752
       }
     },
-    "way-276472883": {
-      "sourceRef": "way/276472883",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Traian",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5927663,
-        "latitude": 46.7825072
-      }
-    },
     "way-276473176": {
       "sourceRef": "way/276473176",
       "tags": {
@@ -948,37 +763,6 @@
         "latitude": 46.7825319
       }
     },
-    "way-276472770": {
-      "sourceRef": "way/276472770",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5919694,
-        "latitude": 46.7825399
-      }
-    },
-    "way-276472512": {
-      "sourceRef": "way/276472512",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Traian",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5922605,
-        "latitude": 46.7825315
-      }
-    },
     "way-276472576": {
       "sourceRef": "way/276472576",
       "tags": {
@@ -1000,21 +784,6 @@
       "location": {
         "longitude": 23.5857078,
         "latitude": 46.7825427
-      }
-    },
-    "way-276472912": {
-      "sourceRef": "way/276472912",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5916371,
-        "latitude": 46.7825535
       }
     },
     "way-276472244": {
@@ -1147,22 +916,6 @@
         "latitude": 46.7826447
       }
     },
-    "way-276472409": {
-      "sourceRef": "way/276472409",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Traian",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5927989,
-        "latitude": 46.7826603
-      }
-    },
     "way-276472329": {
       "sourceRef": "way/276472329",
       "tags": {
@@ -1218,21 +971,6 @@
       "location": {
         "longitude": 23.5854897,
         "latitude": 46.7826654
-      }
-    },
-    "way-276472769": {
-      "sourceRef": "way/276472769",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5917577,
-        "latitude": 46.7826674
       }
     },
     "way-276472870": {
@@ -1351,21 +1089,6 @@
         "latitude": 46.7827065
       }
     },
-    "way-276473046": {
-      "sourceRef": "way/276473046",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5915097,
-        "latitude": 46.7827451
-      }
-    },
     "way-276472787": {
       "sourceRef": "way/276472787",
       "tags": {
@@ -1396,21 +1119,6 @@
         "latitude": 46.7827553
       }
     },
-    "way-276472831": {
-      "sourceRef": "way/276472831",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5918497,
-        "latitude": 46.7827722
-      }
-    },
     "way-276472428": {
       "sourceRef": "way/276472428",
       "tags": {
@@ -1425,37 +1133,6 @@
       "location": {
         "longitude": 23.5846368,
         "latitude": 46.7827593
-      }
-    },
-    "way-276472585": {
-      "sourceRef": "way/276472585",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Traian",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5924482,
-        "latitude": 46.7827534
-      }
-    },
-    "way-276472223": {
-      "sourceRef": "way/276472223",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5914093,
-        "latitude": 46.7827909
       }
     },
     "way-276472918": {
@@ -1744,21 +1421,6 @@
         "latitude": 46.7829728
       }
     },
-    "way-276472763": {
-      "sourceRef": "way/276472763",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5918092,
-        "latitude": 46.782951
-      }
-    },
     "way-276472643": {
       "sourceRef": "way/276472643",
       "tags": {
@@ -1772,21 +1434,6 @@
       "location": {
         "longitude": 23.5898463,
         "latitude": 46.7829834
-      }
-    },
-    "way-276472367": {
-      "sourceRef": "way/276472367",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5919232,
-        "latitude": 46.7829613
       }
     },
     "way-323690016": {
@@ -1819,21 +1466,6 @@
       "location": {
         "longitude": 23.5909893,
         "latitude": 46.7830123
-      }
-    },
-    "way-276472668": {
-      "sourceRef": "way/276472668",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5921407,
-        "latitude": 46.7830191
       }
     },
     "way-276472646": {
@@ -1923,22 +1555,6 @@
       "location": {
         "longitude": 23.5851724,
         "latitude": 46.7830679
-      }
-    },
-    "way-276472458": {
-      "sourceRef": "way/276472458",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Traian",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5927222,
-        "latitude": 46.7830603
       }
     },
     "way-276472705": {
@@ -2089,36 +1705,6 @@
         "latitude": 46.783184
       }
     },
-    "way-276472574": {
-      "sourceRef": "way/276472574",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.592426,
-        "latitude": 46.7832091
-      }
-    },
-    "way-276472808": {
-      "sourceRef": "way/276472808",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5920834,
-        "latitude": 46.7831998
-      }
-    },
     "way-275799138": {
       "sourceRef": "way/275799138",
       "tags": {
@@ -2245,19 +1831,6 @@
         "latitude": 46.7833327
       }
     },
-    "way-1204937098": {
-      "sourceRef": "way/1204937098",
-      "tags": {
-        "building": "house"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5913109,
-        "latitude": 46.7833598
-      }
-    },
     "way-276472863": {
       "sourceRef": "way/276472863",
       "tags": {
@@ -2289,68 +1862,6 @@
       "location": {
         "longitude": 23.5839902,
         "latitude": 46.7833611
-      }
-    },
-    "way-276472454": {
-      "sourceRef": "way/276472454",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5921926,
-        "latitude": 46.7833783
-      }
-    },
-    "way-276472185": {
-      "sourceRef": "way/276472185",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5924073,
-        "latitude": 46.7833971
-      }
-    },
-    "way-276472390": {
-      "sourceRef": "way/276472390",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Traian",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5930116,
-        "latitude": 46.7833754
-      }
-    },
-    "way-276472843": {
-      "sourceRef": "way/276472843",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Decebal",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5914134,
-        "latitude": 46.7834273
       }
     },
     "way-276472626": {
@@ -2448,22 +1959,6 @@
         "latitude": 46.7835202
       }
     },
-    "way-276472992": {
-      "sourceRef": "way/276472992",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Decebal",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.591499,
-        "latitude": 46.7835266
-      }
-    },
     "way-276472332": {
       "sourceRef": "way/276472332",
       "tags": {
@@ -2478,37 +1973,6 @@
       "location": {
         "longitude": 23.5906663,
         "latitude": 46.7835386
-      }
-    },
-    "way-276472195": {
-      "sourceRef": "way/276472195",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Decebal",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5916627,
-        "latitude": 46.7836116
-      }
-    },
-    "way-276473209": {
-      "sourceRef": "way/276473209",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5926326,
-        "latitude": 46.7836095
       }
     },
     "way-276472371": {
@@ -2550,37 +2014,6 @@
         "latitude": 46.783634
       }
     },
-    "way-276472680": {
-      "sourceRef": "way/276472680",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Traian",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.593275,
-        "latitude": 46.7836653
-      }
-    },
-    "way-276472699": {
-      "sourceRef": "way/276472699",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5921542,
-        "latitude": 46.783644
-      }
-    },
     "way-1049895024": {
       "sourceRef": "way/1049895024",
       "tags": {
@@ -2592,21 +2025,6 @@
       "location": {
         "longitude": 23.5850391,
         "latitude": 46.7836559
-      }
-    },
-    "way-276472599": {
-      "sourceRef": "way/276472599",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5924637,
-        "latitude": 46.7836766
       }
     },
     "way-259723465": {
@@ -2642,21 +2060,6 @@
         "latitude": 46.7837188
       }
     },
-    "way-276473123": {
-      "sourceRef": "way/276473123",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5925316,
-        "latitude": 46.7837367
-      }
-    },
     "way-275798312": {
       "sourceRef": "way/275798312",
       "tags": {
@@ -2670,22 +2073,6 @@
       "location": {
         "longitude": 23.586376,
         "latitude": 46.7837452
-      }
-    },
-    "way-276472660": {
-      "sourceRef": "way/276472660",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Decebal",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5918226,
-        "latitude": 46.7837643
       }
     },
     "way-1165345143": {
@@ -2733,37 +2120,6 @@
         "latitude": 46.7837874
       }
     },
-    "way-276473144": {
-      "sourceRef": "way/276473144",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Decebal",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5919522,
-        "latitude": 46.7838305
-      }
-    },
-    "way-276472515": {
-      "sourceRef": "way/276472515",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.592886,
-        "latitude": 46.7838525
-      }
-    },
     "way-276472991": {
       "sourceRef": "way/276472991",
       "tags": {
@@ -2780,21 +2136,6 @@
         "latitude": 46.7838867
       }
     },
-    "way-276472656": {
-      "sourceRef": "way/276472656",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5926018,
-        "latitude": 46.7839159
-      }
-    },
     "way-1165345144": {
       "sourceRef": "way/1165345144",
       "tags": {
@@ -2806,21 +2147,6 @@
       "location": {
         "longitude": 23.5900437,
         "latitude": 46.7839037
-      }
-    },
-    "way-276472726": {
-      "sourceRef": "way/276472726",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5929404,
-        "latitude": 46.7839275
       }
     },
     "way-275799133": {
@@ -2871,22 +2197,6 @@
         "latitude": 46.7839573
       }
     },
-    "way-276472744": {
-      "sourceRef": "way/276472744",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Decebal",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5919836,
-        "latitude": 46.7839792
-      }
-    },
     "way-276982475": {
       "sourceRef": "way/276982475",
       "tags": {
@@ -2923,51 +2233,6 @@
         "latitude": 46.7839893
       }
     },
-    "way-276472604": {
-      "sourceRef": "way/276472604",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5928113,
-        "latitude": 46.7839887
-      }
-    },
-    "way-276472849": {
-      "sourceRef": "way/276472849",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5925806,
-        "latitude": 46.7840397
-      }
-    },
-    "way-276473131": {
-      "sourceRef": "way/276473131",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.592924,
-        "latitude": 46.7840449
-      }
-    },
     "way-276175885": {
       "sourceRef": "way/276175885",
       "tags": {
@@ -2983,37 +2248,6 @@
       "location": {
         "longitude": 23.5843948,
         "latitude": 46.7840382
-      }
-    },
-    "way-276472715": {
-      "sourceRef": "way/276472715",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Decebal",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5920465,
-        "latitude": 46.7840567
-      }
-    },
-    "way-276472706": {
-      "sourceRef": "way/276472706",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5927271,
-        "latitude": 46.7840666
       }
     },
     "way-276472422": {
@@ -3076,38 +2310,6 @@
         "sizeScale": 1.5
       }
     },
-    "way-276472544": {
-      "sourceRef": "way/276472544",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Decebal",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5923912,
-        "latitude": 46.78411
-      }
-    },
-    "way-276472837": {
-      "sourceRef": "way/276472837",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Decebal",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5921318,
-        "latitude": 46.7841501
-      }
-    },
     "way-275798314": {
       "sourceRef": "way/275798314",
       "tags": {
@@ -3142,38 +2344,6 @@
       "location": {
         "longitude": 23.5907486,
         "latitude": 46.7841909
-      }
-    },
-    "way-276472501": {
-      "sourceRef": "way/276472501",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Decebal",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5915938,
-        "latitude": 46.784174
-      }
-    },
-    "way-276472631": {
-      "sourceRef": "way/276472631",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Decebal",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5922378,
-        "latitude": 46.7842189
       }
     },
     "way-1089443452": {
@@ -3233,22 +2403,6 @@
         "latitude": 46.7842275
       }
     },
-    "way-276472635": {
-      "sourceRef": "way/276472635",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Decebal",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5923748,
-        "latitude": 46.7842903
-      }
-    },
     "way-276473190": {
       "sourceRef": "way/276473190",
       "tags": {
@@ -3297,22 +2451,6 @@
         "OSM maps one level but not the varied historic roof/pavilion height; conservative gameplay-art approximation."
       ]
     },
-    "way-276472931": {
-      "sourceRef": "way/276472931",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Decebal",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5919134,
-        "latitude": 46.7843718
-      }
-    },
     "way-276473146": {
       "sourceRef": "way/276473146",
       "tags": {
@@ -3327,22 +2465,6 @@
       "location": {
         "longitude": 23.5899971,
         "latitude": 46.7843694
-      }
-    },
-    "way-276473073": {
-      "sourceRef": "way/276473073",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Decebal",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5916993,
-        "latitude": 46.7843959
       }
     },
     "way-276473000": {
@@ -3409,22 +2531,6 @@
         "latitude": 46.7845045
       }
     },
-    "way-276472703": {
-      "sourceRef": "way/276472703",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Decebal",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5919686,
-        "latitude": 46.7845307
-      }
-    },
     "way-276473021": {
       "sourceRef": "way/276473021",
       "tags": {
@@ -3441,22 +2547,6 @@
         "latitude": 46.7845309
       }
     },
-    "way-276472853": {
-      "sourceRef": "way/276472853",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Decebal",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5921312,
-        "latitude": 46.7845329
-      }
-    },
     "way-838964280": {
       "sourceRef": "way/838964280",
       "tags": {
@@ -3469,53 +2559,6 @@
       "location": {
         "longitude": 23.5904711,
         "latitude": 46.7845776
-      }
-    },
-    "way-276472855": {
-      "sourceRef": "way/276472855",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Decebal",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5917924,
-        "latitude": 46.7845804
-      }
-    },
-    "way-276472573": {
-      "sourceRef": "way/276472573",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.593005,
-        "latitude": 46.784597
-      }
-    },
-    "way-276473118": {
-      "sourceRef": "way/276473118",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Decebal",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5916111,
-        "latitude": 46.784612
       }
     },
     "way-276473208": {
@@ -3532,22 +2575,6 @@
       "location": {
         "longitude": 23.590598,
         "latitude": 46.7846168
-      }
-    },
-    "way-276473057": {
-      "sourceRef": "way/276473057",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Decebal",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5921996,
-        "latitude": 46.7846115
       }
     },
     "way-276472589": {
@@ -3633,37 +2660,6 @@
         "Realistic artwork adapted from the supplied supermarket images; five transparent views registered to the existing map position. Generated architecture and perspective are approximate."
       ]
     },
-    "way-276472517": {
-      "sourceRef": "way/276472517",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Decebal",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5923249,
-        "latitude": 46.7846672
-      }
-    },
-    "way-276472220": {
-      "sourceRef": "way/276472220",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5932503,
-        "latitude": 46.7846885
-      }
-    },
     "way-276175851": {
       "sourceRef": "way/276175851",
       "tags": {
@@ -3679,54 +2675,6 @@
         "latitude": 46.784717
       }
     },
-    "way-276472629": {
-      "sourceRef": "way/276472629",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Decebal",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.592428,
-        "latitude": 46.7846995
-      }
-    },
-    "way-276472246": {
-      "sourceRef": "way/276472246",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Decebal",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.591632,
-        "latitude": 46.7847511
-      }
-    },
-    "way-276472778": {
-      "sourceRef": "way/276472778",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Decebal",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5926053,
-        "latitude": 46.7847945
-      }
-    },
     "way-276175869": {
       "sourceRef": "way/276175869",
       "tags": {
@@ -3740,53 +2688,6 @@
       "location": {
         "longitude": 23.5844167,
         "latitude": 46.7848177
-      }
-    },
-    "way-276472237": {
-      "sourceRef": "way/276472237",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Decebal",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.592457,
-        "latitude": 46.7848387
-      }
-    },
-    "way-276472533": {
-      "sourceRef": "way/276472533",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "addr:street": "Strada Decebal",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5920159,
-        "latitude": 46.7848668
-      }
-    },
-    "way-276472219": {
-      "sourceRef": "way/276472219",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5927917,
-        "latitude": 46.784924
       }
     },
     "way-276175856": {
@@ -4142,81 +3043,6 @@
       "location": {
         "longitude": 23.5878396,
         "latitude": 46.7860809
-      }
-    },
-    "way-439033016": {
-      "sourceRef": "way/439033016",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5886466,
-        "latitude": 46.7861869
-      }
-    },
-    "way-439032976": {
-      "sourceRef": "way/439032976",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5883301,
-        "latitude": 46.7861924
-      }
-    },
-    "way-1314623007": {
-      "sourceRef": "way/1314623007",
-      "tags": {
-        "building": "construction",
-        "building:levels": "11",
-        "construction": "apartments",
-        "name": "ERA Roots"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5870635,
-        "latitude": 46.7862654
-      }
-    },
-    "way-1537920534": {
-      "sourceRef": "way/1537920534",
-      "tags": {
-        "building": "construction",
-        "name": "Lidl"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5863279,
-        "latitude": 46.7862691
-      }
-    },
-    "way-439032995": {
-      "sourceRef": "way/439032995",
-      "tags": {
-        "addr:city": "Cluj-Napoca",
-        "addr:country": "RO",
-        "building": "yes"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5885479,
-        "latitude": 46.7862998
       }
     },
     "canopy:canopy-platform-1": {
@@ -5138,84 +3964,6 @@
         "latitude": 46.7824099
       }
     },
-    "tree:node/11379709968": {
-      "sourceRef": "node/11379709968",
-      "tags": {
-        "natural": "tree"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5932951,
-        "latitude": 46.7824606
-      }
-    },
-    "tree:node/11379709974": {
-      "sourceRef": "node/11379709974",
-      "tags": {
-        "natural": "tree"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5932866,
-        "latitude": 46.7822912
-      }
-    },
-    "tree:node/11414343087": {
-      "sourceRef": "node/11414343087",
-      "tags": {
-        "natural": "tree"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5925864,
-        "latitude": 46.7821368
-      }
-    },
-    "tree:node/11414343088": {
-      "sourceRef": "node/11414343088",
-      "tags": {
-        "natural": "tree"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5926495,
-        "latitude": 46.7821414
-      }
-    },
-    "tree:node/11414343089": {
-      "sourceRef": "node/11414343089",
-      "tags": {
-        "natural": "tree"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5927132,
-        "latitude": 46.7821455
-      }
-    },
-    "tree:node/11414343090": {
-      "sourceRef": "node/11414343090",
-      "tags": {
-        "natural": "tree"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5927755,
-        "latitude": 46.7821506
-      }
-    },
     "tree:node/13654524985": {
       "sourceRef": "node/13654524985",
       "tags": {
@@ -5559,37 +4307,6 @@
       "dimensions": {
         "Nominal height (m)": 3.5,
         "Mast offset from source node (m)": 0
-      }
-    },
-    "prop:node/3282493058": {
-      "sourceRef": "node/3282493058",
-      "tags": {
-        "bus": "yes",
-        "highway": "bus_stop",
-        "name": "Grupul Școlar CFR Est",
-        "public_transport": "platform"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5913916,
-        "latitude": 46.7836278
-      }
-    },
-    "prop:node/3282493262": {
-      "sourceRef": "node/3282493262",
-      "tags": {
-        "bus": "yes",
-        "name": "Grupul Școlar CFR Est",
-        "public_transport": "stop_position"
-      },
-      "sourceFiles": [
-        "sources/osm/osm-source.json"
-      ],
-      "location": {
-        "longitude": 23.5914812,
-        "latitude": 46.783758
       }
     },
     "prop:node/3284221484": {
