@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="/map/mark.svg">
   <title>Map6</title>
-  <script type="module" crossorigin src="/map/assets/index-CD2g1F8E.js"></script>
-  <link rel="stylesheet" crossorigin href="/map/assets/index-CWTmpkbD.css">
+  <script type="module" crossorigin src="/map/assets/index--z0Tcf5Q.js"></script>
+  <link rel="stylesheet" crossorigin href="/map/assets/index-Cp_XkfJO.css">
 </head>
 <body>
   <canvas aria-label="Village map" aria-busy="true"></canvas>
@@ -44,11 +44,23 @@
         <path class="muted" d="m16 10 5 5m0-5-5 5"/>
       </svg>
     </button>
+    <button class="glass" aria-label="Settings" title="Settings" popovertarget="settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/>
+      </svg>
+    </button>
     <button id="help" class="glass" popovertarget="controls" title="Keyboard and mouse controls (?)">
       <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M9 15h6"/></svg>
       Controls
     </button>
   </div>
+  <aside id="settings" class="glass" popover>
+    <h2>Settings</h2>
+    <label for="quality">Background resolution</label>
+    <select id="quality" aria-describedby="quality-note"></select>
+    <p id="quality-note" aria-live="polite"></p>
+    <button type="button" id="apply-quality" disabled>Save</button>
+  </aside>
   <aside id="controls" class="glass" popover>
     <h2>Map controls</h2>
     <dl>
