@@ -5,13 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="/map/mark.svg">
   <title>Map6</title>
-  <script type="module" crossorigin src="/map/assets/index-XaoqweSs.js"></script>
-  <link rel="stylesheet" crossorigin href="/map/assets/index-BCnpN-VW.css">
+  <script type="module" crossorigin src="/map/assets/index-DlwToDE9.js"></script>
+  <link rel="stylesheet" crossorigin href="/map/assets/index-DkxFB8S_.css">
 </head>
 <body>
   <canvas aria-label="Village map" aria-busy="true"></canvas>
   <div id="status" role="status">
-    <span id="loading-text">Opening map…</span>
+    <picture>
+      <source media="(orientation: portrait)" srcset="/map/map/loading-portrait.webp">
+      <img src="/map/map/loading-wide.webp" alt="" fetchpriority="high">
+    </picture>
+    <div class="opening">
+      <div class="brand"><img src="/map/mark.svg" alt="">Map6<span id="load-percent">0%</span></div>
+      <div id="load-track" role="progressbar" aria-label="Loading Map6" aria-valuenow="0"><i></i></div>
+      <small id="load-credit"></small>
+    </div>
   </div>
   <button id="skip-intro" hidden aria-label="Skip intro"><span class="glass">Skip <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l11 7-11 7zM19 5v14"/></svg></span></button>
   <div id="view-notice" class="glass" hidden role="status"></div>
