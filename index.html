@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="/map/mark.svg">
   <title>Map6</title>
-  <script type="module" crossorigin src="/map/assets/index--z0Tcf5Q.js"></script>
-  <link rel="stylesheet" crossorigin href="/map/assets/index-Cp_XkfJO.css">
+  <script type="module" crossorigin src="/map/assets/index-C-TCtga7.js"></script>
+  <link rel="stylesheet" crossorigin href="/map/assets/index-D50_1Fnj.css">
 </head>
 <body>
   <canvas aria-label="Village map" aria-busy="true"></canvas>
@@ -36,6 +36,23 @@
     <strong>Map6</strong>
     <h1></h1>
   </header>
+  <button id="more" class="glass mobile" aria-label="More options" popovertarget="more-menu">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path stroke-width="4" d="M5 12h.01M12 12h.01M19 12h.01"/></svg>
+  </button>
+  <aside id="more-menu" class="glass mobile" popover>
+    <button id="mobile-sound">Sound</button>
+    <button popovertarget="settings">Settings</button>
+    <button id="fullscreen">Full screen</button>
+    <button popovertarget="touch-help">How to play</button>
+    <button id="restart">Restart</button>
+  </aside>
+  <aside id="touch-help" class="glass mobile" popover>
+    <h2>Touch controls</h2>
+    <p>Tap to move, double-tap to run. Drag to pan and pinch to zoom. Use the arrows to rotate.</p>
+    <p>Tap the compass to center, hold to fit the village. Tap the eye for all sight cones or a guard for one. Hold the eye for individual switches.</p>
+    <p>Tap the agent for movement. Hold to switch between agent and van. Tap layers for satellite, hold for navigation.</p>
+    <button popovertarget="touch-help" popovertargetaction="hide">Got it</button>
+  </aside>
   <div id="tools">
     <button id="sound" class="glass" aria-label="Footsteps, van and dog sounds" aria-pressed="true" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -136,11 +153,24 @@
       <svg viewBox="0 0 24 24"><path d="M20.5 10a8.6 8.6 0 1 0-1.7 7M20.5 4v6h-6"/></svg>
     </button>
     <span class="divider"></span>
-    <button id="satellite" aria-pressed="false" title="Toggle satellite (Tab)">
+    <button id="action" class="mobile" aria-label="Movement" aria-controls="moves"></button>
+    <button aria-label="Satellite" id="satellite" aria-pressed="false" title="Toggle satellite (Tab)">
       <svg viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5zm0 4 9 5 9-5M3 16l9 5 9-5"/></svg>
       Satellite
     </button>
   </nav>
+  <div class="glass mobile tray" id="moves" popover>
+    <button data-mode="walk"><svg viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="M9 21l3-7 1-6-5 2-1 4m6-6 3 4 3 1m-7 1 5 7"/></svg>Walk</button>
+    <button data-mode="run"><svg viewBox="0 0 24 24"><circle cx="16" cy="4" r="2"/><path d="M2 18h6l6-10-5-1-3 3m8-2 2 4h5m-10 1 5 3-2 6"/></svg>Run</button>
+    <button data-mode="crouch"><svg viewBox="0 0 24 24"><circle cx="16" cy="5" r="2"/><path d="M14 9l-5 5 6 1-2 6h4m-3-12 2 4h5M9 14l-2 4H3"/></svg>Crouch</button>
+    <button data-mode="crawl"><svg viewBox="0 0 24 24"><circle cx="19" cy="10" r="2"/><path d="M2 17h4l3-5 6 1 2 4h5M9 12l-2 5h5"/></svg>Crawl</button>
+    <button data-mode="stop"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></svg>Stop</button>
+    <button id="switch-unit" aria-label="Switch unit">Switch</button>
+  </div>
+  <div class="glass mobile tray" id="units" popover>
+    <button data-unit="hiker">Agent</button><button data-unit="van">Van</button>
+  </div>
+  <div class="glass mobile tray" id="cones" popover></div>
   <div id="zoom">
     <button id="sight" class="glass" hidden title="Show all guard sight cones (G)" aria-label="Guard sight cones" aria-pressed="false">
       <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.5"/></svg>
