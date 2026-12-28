@@ -1,0 +1,24 @@
+{
+  "map": "Snow-covered Village",
+  "camera": { "view": "B", "focus": [2574.04, 2620.79], "span": [597.3333, 309.3333] },
+  "hiker": { "at": [2367.5, 2556], "heading": 45 },
+  "van": { "at": [2766, 2408], "heading": -73 },
+  "showCones": true,
+  "guards": [
+    {
+      "name": "Gate",
+      "dogOffset": [-5, 15],
+      "posts": [[2508, 2917], [2540, 2915]],
+      "watch": [-127, -77],
+      "pause": [12, 6.5],
+      "scan": 32, "field": 120, "range": 238
+    },
+    {
+      "name": "Courtyard",
+      "posts": [[2542, 2983], [2573, 2965]],
+      "watch": [-24, -132],
+      "pause": [15, 7.5],
+      "scan": 32, "field": 120, "range": 215
+    }
+  ]
+}

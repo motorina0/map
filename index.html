@@ -1,99 +1,188 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#f7f9f6" />
-    <meta name="description" content="Explore maps in five perspectives. SVG and Realistic views." />
-    <title>map5</title>
-    <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="/map/assets/index-CJjtVM7q.js"></script>
-    <link rel="stylesheet" crossorigin href="/map/assets/index-B3Hql1eF.css">
-  </head>
-  <body>
-    <main id="app">
-      <section id="training-page" aria-label="T-00 — Piața Gării" hidden>
-        <iframe id="training-frame" title="T-00 — Piața Gării · Spionaj tactic"></iframe>
-      </section>
-      <section id="landing" aria-labelledby="title" hidden>
-        <div class="landing-card">
-          <span class="brand-mark" aria-hidden="true">m<span>5</span></span>
-          <h1 id="title">map5</h1>
-          <p>One map. Five perspectives.</p>
-          <label for="map-picker">Explore a map</label>
-          <select id="map-picker"><option value="">Loading maps…</option></select>
-          <p id="landing-error" role="alert" hidden></p>
-          <div class="download-storage"><span id="download-storage">Checking saved maps…</span><button id="clear-downloads" disabled>Clear downloaded maps</button><span id="storage-status" role="status"></span></div>
-        </div>
-      </section>
-      <section id="download-page" aria-labelledby="download-title" hidden>
-        <div class="download-card">
-          <span class="brand-mark" aria-hidden="true">m<span>5</span></span>
-          <p class="download-eyebrow">GETTING YOUR MAP READY</p>
-          <h1 id="download-title" tabindex="-1">Preparing map</h1>
-          <p class="download-intro">All perspectives and zoom levels, saved on this device for your next visit.</p>
-          <div class="download-progress-heading"><span id="download-phase" role="status">Checking for updates…</span><span id="download-percent"></span></div>
-          <progress id="download-progress" max="100" aria-label="Map assets downloaded"></progress>
-          <div id="download-detail">Reading the map’s file list.</div>
-          <p id="download-note">The map will open when downloads and the first view are ready.</p>
-          <p id="download-error" role="alert" hidden></p>
-          <div class="download-actions"><button id="download-retry" hidden>Try again</button><button id="download-cancel">Back to maps</button></div>
-        </div>
-      </section>
-      <section id="viewer" aria-label="Map viewer" hidden>
-        <canvas id="map" tabindex="0" aria-label="Map. Drag to pan. Scroll or use plus and minus to zoom, brackets to rotate, and T for top view. Hover objects in the Realistic layer for file paths. Click or tap an object for editor details."></canvas>
-        <div id="corner-zoom-controls" role="group" aria-label="Explore map corners">
-          <button class="corner-zoom" data-zoom-corner="top-left" aria-label="Zoom toward top left corner" title="Zoom toward top left corner" hidden><svg viewBox="0 0 76 76" aria-hidden="true"><path d="M0 76L76 0"/></svg><span aria-hidden="true">+</span></button>
-          <button class="corner-zoom" data-zoom-corner="top-right" aria-label="Zoom toward top right corner" title="Zoom toward top right corner" hidden><svg viewBox="0 0 76 76" aria-hidden="true"><path d="M0 0L76 76"/></svg><span aria-hidden="true">+</span></button>
-          <button class="corner-zoom" data-zoom-corner="bottom-left" aria-label="Zoom toward bottom left corner" title="Zoom toward bottom left corner" hidden><svg viewBox="0 0 76 76" aria-hidden="true"><path d="M0 0L76 76"/></svg><span aria-hidden="true">+</span></button>
-          <button class="corner-zoom" data-zoom-corner="bottom-right" aria-label="Zoom toward bottom right corner" title="Zoom toward bottom right corner" hidden><svg viewBox="0 0 76 76" aria-hidden="true"><path d="M0 76L76 0"/></svg><span aria-hidden="true">+</span></button>
-        </div>
-        <div id="object-tooltip" role="tooltip" hidden><strong></strong><span></span><code></code></div>
-        <section id="artifact-dialog" role="dialog" aria-labelledby="artifact-title" hidden>
-          <header class="artifact-header"><div><span class="artifact-type"></span><h2 id="artifact-title"></h2></div><button class="artifact-close" aria-label="Close artifact details">×</button></header>
-          <div class="artifact-scroll"><dl class="artifact-fields"></dl><div class="artifact-sources"></div></div>
-          <footer class="artifact-actions"><button class="copy-details">Copy details</button><span role="status" aria-live="polite"></span></footer>
-        </section>
-        <header class="map-bar">
-          <button id="home" class="icon-button home" aria-label="Choose another map">‹</button>
-          <span class="small-brand" aria-hidden="true">m5</span>
-          <label class="sr-only" for="active-map">Map</label>
-          <select id="active-map"></select>
-        </header>
-        <div id="loading" role="status" aria-atomic="true" hidden>
-          <div class="loading-heading">Loading map… <span id="loading-elapsed" aria-hidden="true"></span></div>
-          <div id="loading-detail">Preparing map objects…</div>
-          <div id="loading-count" aria-hidden="true"></div>
-        </div>
-        <div id="map-error" role="alert" hidden><span></span><button id="retry">Try again</button></div>
-        <div class="layer-control">
-          <button id="layers" aria-label="Choose map layer" aria-expanded="false" aria-controls="layer-panel">
-            <img id="layer-preview" alt="" /><span>Layers</span><span id="layer-current" class="sr-only"></span>
-          </button>
-          <div id="layer-panel" aria-label="Map layers" hidden></div>
-        </div>
-        <div class="navigation-controls" aria-label="Map controls">
-          <div id="view-controls" role="group" aria-label="Map perspective">
-            <button class="map-button" data-rotation="2" aria-label="Turn around" title="Turn around 180°" hidden>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20V9a6 6 0 0 1 12 0v7m-4-4 4 4 4-4"/></svg>
-            </button>
-            <button class="map-button" data-rotation="-1" aria-label="Turn left" title="Turn left 90°" hidden>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 20v-5a7 7 0 0 0-7-7H5m4-4L5 8l4 4"/></svg>
-            </button>
-            <button id="top" class="map-button" aria-label="Switch to top view" aria-pressed="false">2D</button>
-            <button class="map-button" data-rotation="1" aria-label="Turn right" title="Turn right 90°" hidden>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-5a7 7 0 0 1 7-7h7m-4-4 4 4-4 4"/></svg>
-            </button>
-          </div>
-          <button id="recenter" class="map-button" aria-label="Recenter map" title="Recenter map">⌖</button>
-          <div class="zoom-controls">
-            <button id="zoom-in" class="icon-button" aria-label="Zoom in">+</button>
-            <output id="zoom-level" aria-label="Zoom level" aria-live="polite">1 / 4</output>
-            <button id="zoom-out" class="icon-button" aria-label="Zoom out">−</button>
-          </div>
-        </div>
-        <footer class="map-footer"><span id="scale-bar"></span><span id="attribution"></span></footer>
-      </section>
-    </main>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/map/mark.svg">
+  <title>Map6</title>
+  <script type="module" crossorigin src="/map/assets/index-CD2g1F8E.js"></script>
+  <link rel="stylesheet" crossorigin href="/map/assets/index-CWTmpkbD.css">
+</head>
+<body>
+  <canvas aria-label="Village map" aria-busy="true"></canvas>
+  <div id="status" role="status">
+    <span id="loading-text">Opening map…</span>
+    <progress aria-label="Views ready" value="0"></progress>
+  </div>
+  <div id="hud" hidden>
+  <svg id="navigation-map" aria-hidden="true" hidden preserveAspectRatio="none"></svg>
+  <svg id="trail" aria-hidden="true" fill="none" stroke-linecap="round">
+    <defs><path id="route"/><path id="visible-route"/><path id="invalid"/></defs>
+    <g opacity=".38">
+      <use href="#route" stroke="#142818" stroke-width="4"/>
+      <use href="#route" stroke="#78e84e" stroke-width="2.1"/>
+    </g>
+    <use href="#visible-route" stroke="#142818" stroke-opacity=".72" stroke-width="4"/>
+    <use href="#visible-route" stroke="#78e84e" stroke-width="2.1"/>
+    <use href="#invalid" stroke="#48191a" stroke-width="5"/>
+    <use href="#invalid" stroke="#ff594d" stroke-width="3"/>
+  </svg>
+  <div id="detection" hidden>
+    <span role="status"></span>
+    <progress aria-label="Guard suspicion" value="0"></progress>
+  </div>
+  <header>
+    <img src="/map/mark.svg" width="38" height="38" alt="">
+    <strong>Map6</strong>
+    <h1></h1>
+  </header>
+  <div id="tools">
+    <button id="sound" class="glass" aria-label="Footsteps, van and dog sounds" aria-pressed="true" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 9h4l5-4v14l-5-4H3z"/>
+        <path class="waves" d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>
+        <path class="muted" d="m16 10 5 5m0-5-5 5"/>
+      </svg>
+    </button>
+    <button id="help" class="glass" popovertarget="controls" title="Keyboard and mouse controls (?)">
+      <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M9 15h6"/></svg>
+      Controls
+    </button>
+  </div>
+  <aside id="controls" class="glass" popover>
+    <h2>Map controls</h2>
+    <dl>
+      <dt>Rotate</dt><dd><kbd>Q</kbd> <kbd>E</kbd></dd>
+      <dt>Satellite view</dt><dd><kbd>Tab</kbd></dd>
+      <dt>Navigation in satellite view</dt><dd><kbd>N</kbd></dd>
+      <dt>Zoom up to 4.5×</dt><dd>Scroll or pinch</dd>
+      <dt>Pan</dt><dd>Click and drag or <kbd>WASD</kbd></dd>
+      <dt>Fit village</dt><dd><kbd>Home</kbd></dd>
+      <dt>Starting camera</dt><dd><kbd>Shift</kbd> + <kbd>Home</kbd></dd>
+      <dt>Show one guard’s sight</dt><dd>Click the guard</dd>
+      <dt>Toggle all guard sight cones</dt><dd><kbd>G</kbd></dd>
+      <dt>Select or hide hiker</dt><dd><kbd>C</kbd></dd>
+      <dt>Select or hide van</dt><dd><kbd>V</kbd></dd>
+      <dt>Walk or drive</dt><dd>Click</dd>
+      <dt>Run or drive fast</dt><dd>Double-click</dd>
+      <dt>Crouch or stand</dt><dd><kbd>X</kbd></dd>
+      <dt>Crawl or stand</dt><dd><kbd>Z</kbd></dd>
+      <dt>Toggle sounds</dt><dd><kbd>M</kbd></dd>
+      <dt>Stop moving</dt><dd><kbd>Esc</kbd></dd>
+      <dt>Center at 3×</dt><dd><kbd>F</kbd></dd>
+      <dt>Place on open ground</dt><dd><kbd>Shift</kbd> + click</dd>
+      <dt>Tree example</dt><dd><kbd>T</kbd></dd>
+      <dt>Depth inspector</dt><dd><kbd>F3</kbd></dd>
+    </dl>
+  </aside>
+  <aside id="navigation" class="glass" hidden aria-label="Satellite layers">
+    <button id="navigation-toggle" type="button" aria-pressed="false" aria-controls="navigation-layers" title="Toggle navigation overlay (N)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg>
+      Navigation <span class="switch" aria-hidden="true"></span>
+    </button>
+    <div id="navigation-layers" hidden>
+      <div class="opacity-label">
+        <label for="navigation-opacity">Opacity</label>
+        <output for="navigation-opacity">60%</output>
+      </div>
+      <input id="navigation-opacity" type="range" min="0" max="100" value="60">
+      <label><input type="checkbox" value="walkable" checked>Walkable areas</label>
+      <label><input type="checkbox" value="roads" checked>Roads</label>
+      <label><input type="checkbox" value="blockers" checked>Blockers</label>
+      <label><input type="checkbox" value="walls" checked>Walls and fences</label>
+      <label><input type="checkbox" value="overhead" checked>Overhead vegetation</label>
+      <label><input type="checkbox" value="uncertain" checked>Uncertain ground</label>
+      <label><input type="checkbox" value="elevation" checked>Elevation overrides</label>
+      <label><input type="checkbox" value="corrections" checked>Manual corrections</label>
+      <p role="status" hidden></p>
+      <div class="layer-actions">
+        <span>Draft</span>
+        <button id="navigation-reload" type="button" title="Read the latest navigation.svg">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></svg>
+          Reload SVG
+        </button>
+      </div>
+    </div>
+  </aside>
+  <nav aria-label="Orientation" class="glass">
+    <button id="left" title="Rotate left (Q)" aria-label="Rotate left">
+      <svg viewBox="0 0 24 24"><path d="M3.5 10a8.6 8.6 0 1 1 1.7 7M3.5 4v6h6"/></svg>
+    </button>
+    <div id="bearing">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" stroke="#90a5af" stroke-width="1"/>
+        <circle cx="20" cy="20" r="15" stroke="#94a7b0" stroke-width="2.6" stroke-dasharray="1 4.89"/>
+        <g id="needle" stroke="none">
+          <path fill="#ee5e45" d="M20 5 25 21 20 19 15 21Z"/>
+          <path fill="#334d5c" d="M20 35 25 21 20 19 15 21Z"/>
+          <circle cx="20" cy="20" r="2" fill="white"/>
+        </g>
+      </svg>
+      <div aria-live="polite"><b id="direction"></b><span id="degrees"></span></div>
+    </div>
+    <button id="right" title="Rotate right (E)" aria-label="Rotate right">
+      <svg viewBox="0 0 24 24"><path d="M20.5 10a8.6 8.6 0 1 0-1.7 7M20.5 4v6h-6"/></svg>
+    </button>
+    <span class="divider"></span>
+    <button id="satellite" aria-pressed="false" title="Toggle satellite (Tab)">
+      <svg viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5zm0 4 9 5 9-5M3 16l9 5 9-5"/></svg>
+      Satellite
+    </button>
+  </nav>
+  <div id="zoom">
+    <button id="sight" class="glass" hidden title="Show all guard sight cones (G)" aria-label="Guard sight cones" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.5"/></svg>
+    </button>
+    <button id="hiker" class="glass" hidden title="Show hiker (C)" aria-label="Hiker" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="m9 20 3-6 1-6-4 1-1 4m5-5 3 4 3-1m-7 3 4 6m3-10-1 11M6 7l-1 5"/></svg>
+    </button>
+    <button id="van" class="glass" hidden title="Select surveillance van (V)" aria-label="Surveillance van" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M4 18H2V9h13l5 2 2 4v3h-2m-5 0H9m6-9v5h6M8 9V6m-4-4a6 6 0 0 0 8 4L4 2Zm6 1 1-2"/><circle cx="6.5" cy="18" r="2.4"/><circle cx="17.5" cy="18" r="2.4"/></svg>
+    </button>
+    <div class="glass">
+      <button id="in" title="Zoom in (+)" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+      <button id="out" title="Zoom out (−)" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    </div>
+    <button id="fit" class="glass" title="Fit village (Home)" aria-label="Fit village">
+      <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+    </button>
+  </div>
+  <div id="stances" class="glass" role="group" aria-label="Hiker stance" hidden>
+    <button id="crouch" aria-pressed="false" title="Crouch or stand (X)">Crouch <kbd>X</kbd></button>
+    <button id="crawl" aria-pressed="false" title="Lie down or stand (Z)">Crawl <kbd>Z</kbd></button>
+  </div>
+  <div id="hiker-tip" class="glass" hidden>
+    <span id="placement" role="status">Click the map to place the hiker</span>
+    <button id="stop" hidden>Stop <kbd>Esc</kbd></button>
+    <button id="center">Center <kbd>F</kbd></button>
+    <button id="tree-example" hidden>Tree example <kbd>T</kbd></button>
+  </div>
+  <footer hidden><a id="source" target="_blank" rel="noopener"></a><span>·</span><a id="license" target="_blank" rel="noopener"></a></footer>
+  <section id="debug" class="glass" hidden>
+    <h2>Depth inspector <button id="close" aria-label="Close inspector">×</button></h2>
+    <label><input id="depth" type="checkbox" checked> Show depth</label>
+    <select id="layer" aria-label="Inspection layer" hidden>
+      <option value="1">Visible depth</option>
+      <option value="2">Terrain elevation</option>
+      <option value="3">Collision clearance</option>
+      <option value="4">Branch opacity</option>
+      <option value="5">Solid depth</option>
+    </select>
+    <output id="ground"></output>
+    <div id="ramp">Near <span></span> Far</div>
+    <output id="position"></output>
+    <p>Click a surface to place the test sphere, or enter its world coordinates.</p>
+    <form>
+      <div id="coordinates">
+        <label>X<input type="number" step="any" required></label>
+        <label>Y<input type="number" step="any" required></label>
+        <label>Z<input type="number" step="any" required></label>
+      </div>
+      <button type="submit">Place sphere</button>
+      <button type="button" id="clear">Clear</button>
+    </form>
+    <output id="inspection"></output>
+  </section>
+  </div>
+</body>
 </html>
