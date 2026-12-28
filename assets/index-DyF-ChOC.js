@@ -467,7 +467,21 @@ Hit modelSample(vec2 pixel, vec4 model, vec4 motion, int id, float scene,
         if (id > 2) at.x += atlas.y+(id-2)*split;
         vec4 sampleColor = texelFetch(models,at,0);
         float t = (sampleColor.a-.5)*5.;
-        if (sampleColor.a > 0. && t < limit) return Hit(model.z+t*model.w,sampleColor.rgb);
+        if (sampleColor.a > 0. && t < limit) {
+            vec3 rgb = sampleColor.rgb;
+            if (id == 1) {
+                // Pick up a little of the local reflected light. Sample a
+                // broad area at the feet so texture detail never prints
+                // through the clothing. Keep the canopy composite separate.
+                vec2 scale = vec2(textureSize(background,0))/imageSize;
+                float lod = log2(max(1.,pixelsPerUnit*model.w*scale.x*.68));
+                vec3 bounceColor = textureLod(background,model.xy/imageSize,lod).rgb;
+                float level = dot(bounceColor,vec3(.21,.72,.07));
+                rgb *= mix(.87,1.10,smoothstep(.12,.75,level));
+                rgb += .075*(bounceColor-level);
+            }
+            return Hit(model.z+t*model.w,rgb);
+        }
     }
     return Hit(1.e8,ground.rgb);
 }
@@ -651,6 +665,8 @@ in vec4 weights;
 in vec4 visibility;
 in vec4 kit;
 uniform mat3 cameraAxes;
+uniform highp int security;
+out vec3 restPoint;
 uniform mat4 skeleton[24];
 out vec2 texcoord;
 out vec3 surfaceNormal;
@@ -665,7 +681,19 @@ void main() {
     finish = kit;
     mat4 skin = weights.x*skeleton[int(indices.x)] + weights.y*skeleton[int(indices.y)]
               + weights.z*skeleton[int(indices.z)] + weights.w*skeleton[int(indices.w)];
-    vec3 world = (skin*vec4(position,1.)).xyz;
+    restPoint = position;
+    vec3 shape = position;
+    if (security == 0) {
+        // The pack is part of the continuous body mesh. Ease the high,
+        // squared lid down behind the shoulders, keeping the harness fixed.
+        float pack = smoothstep(.079,.143,-position.z)*smoothstep(.54,.59,position.y);
+        float side = position.x/.12;
+        float lid = smoothstep(.63,.91,position.y);
+        shape.y -= pack*lid*(.043+.012*side*side+.005*side);
+        shape.x *= 1.-pack*(.085+.08*lid);
+        shape.z += pack*(.009+.011*side*side);
+    }
+    vec3 world = (skin*vec4(shape,1.)).xyz;
     height = world.y;
     // Exclude the head and hands in the bind pose so the boundary stays
     // on the same vertices as the arms swing across the jacket.
@@ -684,7 +712,9 @@ uniform sampler2D gearDetail;
 uniform sampler2D clothingNormal;
 uniform sampler2D clothingMetalRough;
 uniform mat3 cameraAxes;
-uniform int security;
+uniform highp int security;
+uniform sampler2D packFace;
+in vec3 restPoint;
 in vec2 texcoord;
 in vec3 surfaceNormal;
 in vec4 surfaceTangent;
@@ -722,6 +752,12 @@ void main() {
     float hair = smoothstep(.09,.20,warmth)*(1.-smoothstep(.19,.34,fabric.b));
     fabric = mix(fabric,fabric*vec3(.88,.77,.82)+fabric.r*vec3(0.,.26,.105),coat);
     fabric = mix(fabric,fabric*vec3(.70,.83,1.)+vec3(0.,0.,.045),hair);
+    // A second projection on the back of the pack keeps the main pocket,
+    // webbing and buckles continuous across the original small UV islands.
+    vec2 packUV = vec2(.5+restPoint.x/.22,(.89-bindHeight)/.326);
+    vec3 canvas = texture(packFace,clamp(packUV,vec2(.01),vec2(.99))).rgb;
+    float pack = smoothstep(.125,.159,-restPoint.z)*smoothstep(.555,.59,bindHeight);
+    float pile = coat*gearWeight;
     vec2 mr = texture(clothingMetalRough,texcoord).gb;
     if (finish.a > .5) {
         fabric = finish.rgb;
@@ -729,6 +765,29 @@ void main() {
     } else if (security == 1 && bindHeight < .56) {
         vec3 trousers = vec3(.115,.151,.208)*(.76+fabric.r);
         fabric = mix(fabric*.64,trousers,smoothstep(.13,.185,bindHeight));
+    }
+    if (security == 0) {
+        // Keep the original value differences across the folds. Neutralise
+        // the synthetic scarlet on the sleeves without recolouring the skin.
+        vec3 rust = vec3(.61,.312,.18)*(.31+1.22*fabric.r);
+        // Shallow folds bunch across the inner elbow and above the cuff.
+        // Anchor them in the bind pose so they follow the bent arm.
+        float sleeve = smoothstep(.124,.175,abs(restPoint.x));
+        float elbow = bindHeight-.69+.61*(abs(restPoint.x)-.185)+.38*restPoint.z;
+        float crease = abs(elbow+.006*sin(58.*restPoint.z));
+        float seam = 1.-smoothstep(.002,.012,crease);
+        rust *= 1.-sleeve*(.24*seam+.18*(1.-smoothstep(.002,.009,abs(elbow+.036))));
+        fabric = mix(fabric,rust,pile);
+        fabric = mix(fabric,vec3(.39,.30,.228)*(.42+1.1*fabric.r),
+                     hair*smoothstep(.86,.95,bindHeight));
+        float denim = smoothstep(.075,.16,bindHeight)*(1.-smoothstep(.47,.55,bindHeight));
+        fabric = mix(fabric,fabric*vec3(.86,.91,.94),denim);
+        // Dust settles along the sole and trouser cuffs.
+        float dust = 1.-smoothstep(.015,.125,bindHeight);
+        fabric = mix(fabric,vec3(.37,.305,.237),.36*dust);
+        fabric = mix(fabric,canvas*1.14,pack*.94);
+        mr.x = mix(mr.x,.91,pile);
+        mr = mix(mr,vec2(.82,0.),pack);
     }
     // Light in linear space. The glTF roughness and metalness maps are linear.
     vec3 albedo = pow(fabric,vec3(2.2));
@@ -752,6 +811,13 @@ void main() {
     float openness = accessible.w;
     float ambient = mix(.13,1.,openness*openness);
     float direct = clamp(openness+1.5*dot(bent-geometric,sun),0.,1.);
+    if (security == 0) {
+        // Broad sky fill and a softer key for the overcast village.
+        sky = vec3(.72,.79,.86);
+        snow = vec3(.28,.29,.30);
+        sunlight = vec3(.56,.51,.45);
+        ambient = mix(.23,1.,openness);
+    }
     vec3 diffuse = mix(snow,sky,.5+.5*bent.y)*ambient + ndl*sunlight*direct;
 
     // GGX highlight from the winter sun and a broad reflection of the sky.
@@ -768,13 +834,14 @@ void main() {
                   + reflection*(f0+.15*rim)*(1.-.82*rough)*ambient;
     // Broad sheen on rough cloth at grazing angles.
     specular += cloth*ambient*reflection*.055*(1.-ndv)*(1.-ndv);
+    if (security == 0) specular *= mix(.64,.32,max(pile,pack));
     vec3 lit = albedo*(1.-metal)*diffuse + specular;
     // Roll off the brightest skin highlights in the snow.
     lit /= 1.+.32*max(0.,max(lit.r,max(lit.g,lit.b))-.45);
     float contact = mix(.70,1.,smoothstep(.0,.11,height));
     color = vec4(pow(lit,vec3(1./2.2))*contact,gl_FragCoord.z);
 }
-`,Xs=768,Pi=896,qo=Xs/2;function Ko(n,e,t,s){const i=new vn(n,s.map(([r,a])=>({semantic:r,components:a,type:Bt})));return{vertices:new kr(n,i,e.byteLength/i.size,{data:e}),indices:new Ji(n,ln,t.length,Dt,t),count:t.length}}class Pg extends lc{texture;vehicle;canine;person;guard;clothing;gearDetail;clothingNormal;clothingMetalRough;bodywork;coat;soles=new Float32Array(18);contacts=[0,6,12].map(e=>this.soles.subarray(e,e+6));hiker;van;dog;guards=[];constructor(e){super(e),this.texture=new nt(e,{name:"Actors",width:3*Xs+Pi+qo,height:Pi,mipmaps:!1,addressU:pt,addressV:pt,minFilter:Ge,magFilter:Ge}),this.init(new is({colorBuffer:this.texture,depth:!0})),this.setClearColor(new Ae(0,0,0,0)),this.setClearDepth(1);const t=({vertices:s,indices:i},r,a,o)=>({...Ko(e,new Float32Array(s),new Uint16Array(i),[[je,3],[es,3],[Ft,3],[ts,2]]),rig:o,palette:new Float32Array(320),shader:new Ss(e,{name:r,vshader:Fg,fshader:a,attributes:{position:je,normal:es,albedo:Ft,joint:ts}})});this.vehicle=t(Eg(),"Van",Ig,bg),this.canine=t(wg(),"Shepherd",Mg,()=>Sg(this.dog))}upload(e,t){const s=new nt(this.device,{name:e,width:t.width,height:t.height,mipmaps:!0,anisotropy:4});return s.setSource(t),s}async loadImage(e,t){const s=new Image;return s.src=t,await s.decode(),this.upload(e,s)}async loadVan(){this.bodywork=await this.loadImage("Van bodywork","./van.webp")}async loadDog(){this.coat=await this.loadImage("Shepherd coat","./shepherd-coat.jpg")}async loadPerson(){const e=this.device,[t,s]=await Promise.all([mg(),this.loadImage("Hiker gear detail","./hiker-gear.jpg")]),{vertices:i,indices:r,guardIndices:a,rig:o,albedo:l,normal:c,metalRough:h}=t;this.clothing=this.upload("Hiker albedo",l),this.gearDetail=s,this.clothingNormal=this.upload("Hiker normals",c),this.clothingMetalRough=this.upload("Hiker metallic roughness",h),this.person={...Ko(e,i,r,[[je,3],[es,3],[Zs,4],[ts,2],[$i,4],[Wi,4],[Ft,4],[Yi,4]]),rig:o,palette:new Float32Array(384),shader:new Ss(e,{name:"Hiker",vshader:Bg,fshader:Cg,attributes:{position:je,normal:es,tangent:Zs,uv:ts,indices:$i,weights:Wi,visibility:Ft,kit:Yi}})},this.guard={...this.person,rig:(u,f)=>o(u,f,!0),indices:new Ji(e,ln,a.length,Dt,a),count:a.length}}execute(){const e=this.device;e.setDepthState(ke.DEFAULT),e.setBlendState(ye.NOBLEND),e.setCullMode(qs);for(const[t,s]of[this.hiker,this.van,...this.guards,this.dog].entries()){if(!s)continue;const i=t===1,r=t===4,a=r?this.canine:i?this.vehicle:t>1?this.guard:this.person;if(!a)continue;e.setShader(a.shader),a.rig(s,i||r?void 0:this.contacts[Math.max(0,t-1)]).forEach((c,h)=>a.palette.set(c.data,h*16)),e.scope.resolve(i||r?"bones[0]":"skeleton[0]").setValue(a.palette),r?(e.scope.resolve("coat").setValue(this.coat),e.scope.resolve("extent").setValue(.75)):i?(e.scope.resolve("bodywork").setValue(this.bodywork),e.scope.resolve("extent").setValue(2.1),e.scope.resolve("lights").setValue([+!!s.braking,+!!s.reverse])):(e.scope.resolve("clothing").setValue(this.clothing),e.scope.resolve("gearDetail").setValue(this.gearDetail),e.scope.resolve("clothingNormal").setValue(this.clothingNormal),e.scope.resolve("clothingMetalRough").setValue(this.clothingMetalRough),e.scope.resolve("security").setValue(t>1?1:0));const o=r?qo:i?Pi:Xs,l=t<2?t*Xs:(t-1)*Xs+Pi;if(e.setViewport(l,0,o,o),e.setScissor(l,0,o,o),e.setVertexBuffer(a.vertices),e.draw({type:fn,count:a.count,base:0,indexed:!0},a.indices,1,void 0),a.shader.failed)throw new Error("Chrome could not compile the actor shader.")}e.scope.resolve("boots[0]").setValue(this.soles)}}function Qo(n){const e=new Worker(new URL("/map/assets/map-worker-Bt9EFnSj.js",import.meta.url),{type:"module"});return new Promise((t,s)=>{e.onmessage=i=>i.data.error?s(Error(i.data.error)):t(i.data),e.onerror=i=>s(Error(i.message||"Map decoding failed")),e.onmessageerror=()=>s(Error("Invalid map data")),e.postMessage(n,[n.bytes])}).finally(()=>e.terminate())}const kg=`#version 300 es
+`,Xs=768,Pi=896,qo=Xs/2;function Ko(n,e,t,s){const i=new vn(n,s.map(([r,a])=>({semantic:r,components:a,type:Bt})));return{vertices:new kr(n,i,e.byteLength/i.size,{data:e}),indices:new Ji(n,ln,t.length,Dt,t),count:t.length}}class Pg extends lc{texture;vehicle;canine;person;guard;clothing;gearDetail;packFace;clothingNormal;clothingMetalRough;bodywork;coat;soles=new Float32Array(18);contacts=[0,6,12].map(e=>this.soles.subarray(e,e+6));hiker;van;dog;guards=[];constructor(e){super(e),this.texture=new nt(e,{name:"Actors",width:3*Xs+Pi+qo,height:Pi,mipmaps:!1,addressU:pt,addressV:pt,minFilter:Ge,magFilter:Ge}),this.init(new is({colorBuffer:this.texture,depth:!0})),this.setClearColor(new Ae(0,0,0,0)),this.setClearDepth(1);const t=({vertices:s,indices:i},r,a,o)=>({...Ko(e,new Float32Array(s),new Uint16Array(i),[[je,3],[es,3],[Ft,3],[ts,2]]),rig:o,palette:new Float32Array(320),shader:new Ss(e,{name:r,vshader:Fg,fshader:a,attributes:{position:je,normal:es,albedo:Ft,joint:ts}})});this.vehicle=t(Eg(),"Van",Ig,bg),this.canine=t(wg(),"Shepherd",Mg,()=>Sg(this.dog))}upload(e,t){const s=new nt(this.device,{name:e,width:t.width,height:t.height,mipmaps:!0,anisotropy:4});return s.setSource(t),s}async loadImage(e,t){const s=new Image;return s.src=t,await s.decode(),this.upload(e,s)}async loadVan(){this.bodywork=await this.loadImage("Van bodywork","./van.webp")}async loadDog(){this.coat=await this.loadImage("Shepherd coat","./shepherd-coat.jpg")}async loadPerson(){const e=this.device,[t,s,i]=await Promise.all([mg(),this.loadImage("Hiker gear detail","./hiker-gear.jpg"),this.loadImage("Hiker pack face","./hiker-pack.webp")]),{vertices:r,indices:a,guardIndices:o,rig:l,albedo:c,normal:h,metalRough:u}=t;this.clothing=this.upload("Hiker albedo",c),this.gearDetail=s,this.packFace=i,this.clothingNormal=this.upload("Hiker normals",h),this.clothingMetalRough=this.upload("Hiker metallic roughness",u),this.person={...Ko(e,r,a,[[je,3],[es,3],[Zs,4],[ts,2],[$i,4],[Wi,4],[Ft,4],[Yi,4]]),rig:l,palette:new Float32Array(384),shader:new Ss(e,{name:"Hiker",vshader:Bg,fshader:Cg,attributes:{position:je,normal:es,tangent:Zs,uv:ts,indices:$i,weights:Wi,visibility:Ft,kit:Yi}})},this.guard={...this.person,rig:(f,m)=>l(f,m,!0),indices:new Ji(e,ln,o.length,Dt,o),count:o.length}}execute(){const e=this.device;e.setDepthState(ke.DEFAULT),e.setBlendState(ye.NOBLEND),e.setCullMode(qs);for(const[t,s]of[this.hiker,this.van,...this.guards,this.dog].entries()){if(!s)continue;const i=t===1,r=t===4,a=r?this.canine:i?this.vehicle:t>1?this.guard:this.person;if(!a)continue;e.setShader(a.shader),a.rig(s,i||r?void 0:this.contacts[Math.max(0,t-1)]).forEach((c,h)=>a.palette.set(c.data,h*16)),e.scope.resolve(i||r?"bones[0]":"skeleton[0]").setValue(a.palette),r?(e.scope.resolve("coat").setValue(this.coat),e.scope.resolve("extent").setValue(.75)):i?(e.scope.resolve("bodywork").setValue(this.bodywork),e.scope.resolve("extent").setValue(2.1),e.scope.resolve("lights").setValue([+!!s.braking,+!!s.reverse])):(e.scope.resolve("clothing").setValue(this.clothing),e.scope.resolve("gearDetail").setValue(this.gearDetail),e.scope.resolve("packFace").setValue(this.packFace),e.scope.resolve("clothingNormal").setValue(this.clothingNormal),e.scope.resolve("clothingMetalRough").setValue(this.clothingMetalRough),e.scope.resolve("security").setValue(t>1?1:0));const o=r?qo:i?Pi:Xs,l=t<2?t*Xs:(t-1)*Xs+Pi;if(e.setViewport(l,0,o,o),e.setScissor(l,0,o,o),e.setVertexBuffer(a.vertices),e.draw({type:fn,count:a.count,base:0,indexed:!0},a.indices,1,void 0),a.shader.failed)throw new Error("Chrome could not compile the actor shader.")}e.scope.resolve("boots[0]").setValue(this.soles)}}function Qo(n){const e=new Worker(new URL("/map/assets/map-worker-Bt9EFnSj.js",import.meta.url),{type:"module"});return new Promise((t,s)=>{e.onmessage=i=>i.data.error?s(Error(i.data.error)):t(i.data),e.onerror=i=>s(Error(i.message||"Map decoding failed")),e.onmessageerror=()=>s(Error("Invalid map data")),e.postMessage(n,[n.bytes])}).finally(()=>e.terminate())}const kg=`#version 300 es
 in vec2 position;
 out vec2 screen;
 void main() {
