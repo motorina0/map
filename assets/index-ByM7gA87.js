@@ -442,6 +442,17 @@ Hit modelSample(vec2 pixel, vec4 model, vec4 motion, int id, float scene,
         abs(base.x) < .72 && abs(base.z) < 1.48) {
         limit = max(limit,floorT + .09);
     }
+    if (id == 2 && scene > 0. && abs(surfaceHeight) < .32) {
+        // Rounded chassis footprint and four tire contacts in van-local units.
+        // Match the wheel centers in vanRig (half track .424, half wheelbase .82).
+        vec2 d = abs(base.xz - vec2(0.,-.04)) - vec2(.31,1.10);
+        float edgeDist = length(max(d,0.)) + min(max(d.x,d.y),0.);
+        float shade = .54*(1.-smoothstep(-.08,.38,edgeDist));
+        vec2 tire = (abs(base.xz)-vec2(.424,.82))/vec2(.105,.16);
+        shade += .44*exp(-dot(tire,tire));
+        float road = 1.-smoothstep(.15,.32,abs(surfaceHeight));
+        ground.rgb *= 1.-shade*road*(1.-coverage);
+    }
     // S03 stays aligned to the ground as the hiker turns. At overview scale
     // retain a small locator even when the figure is just a couple of pixels.
     vec2 foot = (origin + floorT * cameraAxes[2]).xz * bodyPixels;
@@ -483,6 +494,18 @@ Hit modelSample(vec2 pixel, vec4 model, vec4 motion, int id, float scene,
         float t = (sampleColor.a-.5)*5.;
         if (sampleColor.a > 0. && t < limit) {
             vec3 rgb = sampleColor.rgb;
+            if (id == 2 && bodyPixels > 24.) {
+                // Soften the vehicle at close zoom without filtering the ground,
+                // selection ring or the depth used for foreground occlusion.
+                ivec2 lo = ivec2(split,0), hi = lo + atlas.y - 1;
+                vec3 sum = vec3(0.);
+                for (int y=-1; y<=1; y++) for (int x=-1; x<=1; x++) {
+                    vec4 tap = texelFetch(models,clamp(at+2*ivec2(x,y),lo,hi),0);
+                    float weight = float((2-abs(x))*(2-abs(y)));
+                    sum += weight*(tap.a > 0. ? tap.rgb : ground.rgb);
+                }
+                rgb = mix(rgb,sum/16.,.78*smoothstep(24.,60.,bodyPixels));
+            }
             if (id == 1) {
                 // Filter splat noise only across adjacent samples at the
                 // same depth. Preserve the center depth for occlusion.
