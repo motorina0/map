@@ -320,25 +320,35 @@ float cone(vec2 cell, vec4 sight, float reach, int row, out vec3 tint) {
     int i = int(ray);
     float limit = mix(float(texelFetch(sightLimits,ivec2(i,row),0).r),
                       float(texelFetch(sightLimits,ivec2(min(i+1,last),row),0).r),fract(ray))*reach/65535.;
-    float edge = min(limit-r,r*(sight.w-abs(angle)));
-    if (edge <= 0.) return 0.;
-    // Convert image pixels per screen pixel to terrain cells per screen pixel.
-    float feather = max(.22,1.2*pixelWidth*gridCenter.w/pixelsPerUnit);
-    // Cover clips the cone without rescaling its distance gradient.
+    if (r >= limit) return 0.;
+    // Feather inward only. The final 5% of each half-angle fades to clear.
+    float cellPixel = pixelWidth*gridCenter.w/pixelsPerUnit;
+    float sideWidth = max(1.2*cellPixel,.05*r*sight.w);
+    float side = smoothstep(0.,sideWidth,r*(sight.w-abs(angle)));
+    // Keep cover soft at close zoom without stretching the distance ramp.
+    float width = max(2.5*cellPixel,2.);
+    float cover = smoothstep(0.,width,limit-r);
+    // A wall's shadow can run along a ray. Fade the lit side towards
+    // nearby shorter rays, without adding visibility beyond the traced limit.
+    for (int j=-2; j<=3; ++j) {
+        int k = clamp(i+j,0,last);
+        float neighbor = float(texelFetch(sightLimits,ivec2(k,row),0).r)*reach/65535.;
+        float across = smoothstep(.5,3.,abs(ray-float(k)));
+        cover = min(cover,mix(across,1.,smoothstep(-width,0.,neighbor-r)));
+    }
     float distanceFade = smoothstep(sightFalloff.x,sightFalloff.y,r/reach);
     float extension = smoothstep(sightFalloff.y,1.,r/reach);
     float peripheral = smoothstep(sightFalloff.z,sightFalloff.w,abs(angle)/sight.w);
     vec3 green = mix(vec3(.02,.66,.24),vec3(.54,1.,.61),distanceFade);
     green = mix(green,vec3(.75,1.,.79),extension);
     // Centerline opacity falls from 60% to 40% halfway along the cone,
-    // then to 25% at the extension and 5% just before the feathered edge.
+    // then to 25% at the extension and zero at full range.
     float opacity = .60 - .20*smoothstep(sightFalloff.x,.5,r/reach)
                         - .15*smoothstep(.5,sightFalloff.y,r/reach)
-                        - .20*extension;
+                        - .25*extension;
     opacity *= mix(1.,.40,peripheral);
-    float border = 1.-smoothstep(feather,2.*feather,edge);
-    tint = mix(green,vec3(1.),.26*border);
-    return opacity*smoothstep(0.,feather,edge);
+    tint = green;
+    return opacity*side*cover;
 }
 
 vec3 showSight(vec2 pixel, vec3 base) {
