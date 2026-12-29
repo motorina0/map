@@ -330,7 +330,12 @@ float cone(vec2 cell, vec4 sight, float reach, int row, out vec3 tint) {
     float peripheral = smoothstep(sightFalloff.z,sightFalloff.w,abs(angle)/sight.w);
     vec3 green = mix(vec3(.02,.66,.24),vec3(.54,1.,.61),distanceFade);
     green = mix(green,vec3(.75,1.,.79),extension);
-    float opacity = (.60-.16*distanceFade-.17*extension)*mix(1.,.40,peripheral);
+    // Centerline opacity falls from 60% to 40% halfway along the cone,
+    // then to 25% at the extension and 5% just before the feathered edge.
+    float opacity = .60 - .20*smoothstep(sightFalloff.x,.5,r/reach)
+                        - .15*smoothstep(.5,sightFalloff.y,r/reach)
+                        - .20*extension;
+    opacity *= mix(1.,.40,peripheral);
     float border = 1.-smoothstep(feather,2.*feather,edge);
     tint = mix(green,vec3(1.),.26*border);
     return opacity*smoothstep(0.,feather,edge);
