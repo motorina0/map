@@ -11,14 +11,14 @@
       "posts": [[2508, 2917], [2540, 2915]],
       "watch": [-127, -77],
       "pause": [12, 6.5],
-      "scan": 32, "field": 120, "range": 238
+      "scan": 32, "field": 120, "range": 309.4
     },
     {
       "name": "Courtyard",
       "posts": [[2542, 2983], [2573, 2965]],
       "watch": [-24, -132],
       "pause": [15, 7.5],
-      "scan": 32, "field": 120, "range": 215
+      "scan": 32, "field": 120, "range": 279.5
     }
   ]
 }
