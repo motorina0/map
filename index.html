@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="/map/mark.svg">
   <title>Map6</title>
-  <script type="module" crossorigin src="/map/assets/index-p-NeLS4v.js"></script>
-  <link rel="stylesheet" crossorigin href="/map/assets/index-AfgeHVYq.css">
+  <script type="module" crossorigin src="/map/assets/index-3L6GCI6H.js"></script>
+  <link rel="stylesheet" crossorigin href="/map/assets/index-DRJDEDHM.css">
 </head>
 <body>
   <canvas aria-label="Village map" aria-busy="true"></canvas>
@@ -24,6 +24,10 @@
   <button id="skip-intro" hidden aria-label="Skip intro"><span class="glass">Skip <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l11 7-11 7zM19 5v14"/></svg></span></button>
   <div id="view-notice" class="glass" hidden role="status"></div>
   <div id="hud" hidden>
+  <div id="tile-overlay" hidden>
+    <div id="tile-grid" aria-hidden="true"></div>
+    <div id="tile-coordinates"><strong></strong><span></span></div>
+  </div>
   <svg id="trail" aria-hidden="true" fill="none" stroke-linecap="round">
     <defs><path id="route"/><path id="visible-route"/><path id="invalid"/></defs>
     <g opacity=".38">
@@ -80,10 +84,24 @@
       Controls <kbd>?</kbd>
       <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
     </button>
-    <label for="quality">Background resolution</label>
-    <select id="quality" aria-describedby="quality-note"></select>
-    <p id="quality-note" aria-live="polite"></p>
-    <button type="button" id="apply-quality" disabled>Save</button>
+    <details id="advanced-settings">
+      <summary class="desktop">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h4m4 0h10M3 12h10m4 0h4M3 19h4m4 0h10"/><circle cx="9" cy="5" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="19" r="2"/></svg>
+        Advanced settings
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <button id="tile-borders" aria-pressed="false" aria-describedby="tile-hint">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 12h18M12 3v18"/></svg>
+        Tile borders <span class="switch" aria-hidden="true"></span>
+      </button>
+      <p id="tile-hint">Shows the tile ID and pixel coordinates <span class="desktop">under the pointer.</span><span class="mobile">at the center of the screen.</span></p>
+      <div id="background-resolution" hidden>
+        <label for="quality">Background resolution</label>
+        <select id="quality" aria-describedby="quality-note"></select>
+        <p id="quality-note" aria-live="polite"></p>
+        <button type="button" id="apply-quality" disabled>Save</button>
+      </div>
+    </details>
   </aside>
   <aside id="controls" class="glass" popover role="dialog" aria-labelledby="controls-title">
     <h2 id="controls-title">Map controls
