@@ -1,5 +1,6 @@
 {
   "map": "Snow-covered Village",
+  "buildings": ["house"],
   "camera": { "view": "B", "focus": [2574.04, 2620.79], "span": [597.3333, 309.3333] },
   "hiker": { "at": [2367.5, 2556], "heading": 45 },
   "van": { "at": [2766, 2408], "heading": -73 },

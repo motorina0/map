@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="/map/mark.svg">
   <title>Map6</title>
-  <script type="module" crossorigin src="/map/assets/index-3L6GCI6H.js"></script>
-  <link rel="stylesheet" crossorigin href="/map/assets/index-DRJDEDHM.css">
+  <script type="module" crossorigin src="/map/assets/index-Brlh3vqQ.js"></script>
+  <link rel="stylesheet" crossorigin href="/map/assets/index-Ci2_0snG.css">
 </head>
 <body>
-  <canvas aria-label="Village map" aria-busy="true"></canvas>
+  <canvas tabindex="-1" aria-label="Village map" aria-busy="true"></canvas>
   <div id="status" role="status">
     <picture>
       <source media="(orientation: portrait)" srcset="/map/map/loading-portrait.webp">
@@ -39,6 +39,15 @@
     <use href="#invalid" stroke="#48191a" stroke-width="5"/>
     <use href="#invalid" stroke="#ff594d" stroke-width="3"/>
   </svg>
+  <div id="doors" aria-hidden="true"></div>
+  <div id="paused" class="glass" hidden role="status">Paused</div>
+  <div id="entering" class="glass" hidden role="status">
+    <strong>Entering house…</strong><output>0%</output>
+    <progress aria-label="Loading interior" value="0" max="1"></progress>
+  </div>
+  <div id="door-retry" class="glass" hidden role="alert">
+    Door unavailable <button>Retry</button>
+  </div>
   <div id="detection" hidden>
     <span role="status"></span>
     <progress aria-label="Guard suspicion" value="0"></progress>
@@ -55,6 +64,7 @@
   </aside>
   <aside id="touch-help" class="glass mobile" popover>
     <h2>Touch controls</h2>
+    <p>Tap a marked door with the hiker to enter or exit. Pause or resume in Settings.</p>
     <p>Tap to move, double-tap to run. Drag to pan and pinch to zoom. Use the arrows to rotate.</p>
     <p>Tap the compass to center, hold to fit the village. Tap the eye for all sight cones or a guard for one. Hold the eye for individual switches.</p>
     <p>Tap the agent for movement. Hold to switch between agent and van. Tap layers for satellite.</p>
@@ -71,6 +81,10 @@
     <h2 id="settings-title">Settings
       <button class="desktop dismiss" aria-label="Close settings" popovertarget="settings" popovertargetaction="hide">×</button>
     </h2>
+    <button id="pause" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg>
+      <span>Pause</span> <kbd class="desktop">Space</kbd>
+    </button>
     <button id="sound" class="desktop" aria-label="Sound" aria-pressed="true" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M3 9h4l5-4v14l-5-4H3z"/>
@@ -109,6 +123,8 @@
     </h2>
     <dl>
       <dt>Hiker and van actions</dt><dd>Hover or click icon</dd>
+      <dt>Pause or resume</dt><dd><kbd>Space</kbd></dd>
+      <dt>Enter or exit</dt><dd>Click a marked door</dd>
       <dt>Rotate</dt><dd><kbd>Q</kbd> <kbd>E</kbd></dd>
       <dt>Satellite view</dt><dd><kbd>Tab</kbd></dd>
       <dt>Zoom up to 4.5×</dt><dd>Scroll or pinch</dd>
