@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="/map/mark.svg">
   <title>Map6</title>
-  <script type="module" crossorigin src="/map/assets/index-BQRdtoPf.js"></script>
-  <link rel="stylesheet" crossorigin href="/map/assets/index-BbUQeL3Z.css">
+  <script type="module" crossorigin src="/map/assets/index-p-NeLS4v.js"></script>
+  <link rel="stylesheet" crossorigin href="/map/assets/index-AfgeHVYq.css">
 </head>
 <body>
   <canvas aria-label="Village map" aria-busy="true"></canvas>
@@ -24,7 +24,6 @@
   <button id="skip-intro" hidden aria-label="Skip intro"><span class="glass">Skip <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l11 7-11 7zM19 5v14"/></svg></span></button>
   <div id="view-notice" class="glass" hidden role="status"></div>
   <div id="hud" hidden>
-  <svg id="navigation-map" aria-hidden="true" hidden preserveAspectRatio="none"></svg>
   <svg id="trail" aria-hidden="true" fill="none" stroke-linecap="round">
     <defs><path id="route"/><path id="visible-route"/><path id="invalid"/></defs>
     <g opacity=".38">
@@ -40,11 +39,6 @@
     <span role="status"></span>
     <progress aria-label="Guard suspicion" value="0"></progress>
   </div>
-  <header>
-    <img src="/map/mark.svg" width="38" height="38" alt="">
-    <strong>Map6</strong>
-    <h1></h1>
-  </header>
   <button id="more" class="glass mobile" aria-label="More options" popovertarget="more-menu">
     <svg viewBox="0 0 24 24" fill="currentColor"><path stroke-width="4" d="M5 12h.01M12 12h.01M19 12h.01"/></svg>
   </button>
@@ -59,40 +53,46 @@
     <h2>Touch controls</h2>
     <p>Tap to move, double-tap to run. Drag to pan and pinch to zoom. Use the arrows to rotate.</p>
     <p>Tap the compass to center, hold to fit the village. Tap the eye for all sight cones or a guard for one. Hold the eye for individual switches.</p>
-    <p>Tap the agent for movement. Hold to switch between agent and van. Tap layers for satellite, hold for navigation.</p>
+    <p>Tap the agent for movement. Hold to switch between agent and van. Tap layers for satellite.</p>
     <button popovertarget="touch-help" popovertargetaction="hide">Got it</button>
   </aside>
   <div id="tools">
-    <button id="sound" class="glass" aria-label="Footsteps, van and dog sounds" aria-pressed="true" hidden>
+    <button class="glass" aria-label="Settings" title="Settings and controls (?)" popovertarget="settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/>
+      </svg>
+    </button>
+  </div>
+  <aside id="settings" class="glass" popover role="dialog" aria-labelledby="settings-title">
+    <h2 id="settings-title">Settings
+      <button class="desktop dismiss" aria-label="Close settings" popovertarget="settings" popovertargetaction="hide">×</button>
+    </h2>
+    <button id="sound" class="desktop" aria-label="Sound" aria-pressed="true" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M3 9h4l5-4v14l-5-4H3z"/>
         <path class="waves" d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>
         <path class="muted" d="m16 10 5 5m0-5-5 5"/>
       </svg>
+      Sound <kbd>M</kbd><span class="switch" aria-hidden="true"></span>
     </button>
-    <button class="glass" aria-label="Settings" title="Settings" popovertarget="settings">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/>
-      </svg>
-    </button>
-    <button id="help" class="glass" popovertarget="controls" title="Keyboard and mouse controls (?)">
+    <button id="help" class="desktop" popovertarget="controls" title="Keyboard and mouse controls (?)">
       <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M9 15h6"/></svg>
-      Controls
+      Controls <kbd>?</kbd>
+      <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
     </button>
-  </div>
-  <aside id="settings" class="glass" popover>
-    <h2>Settings</h2>
     <label for="quality">Background resolution</label>
     <select id="quality" aria-describedby="quality-note"></select>
     <p id="quality-note" aria-live="polite"></p>
     <button type="button" id="apply-quality" disabled>Save</button>
   </aside>
-  <aside id="controls" class="glass" popover>
-    <h2>Map controls</h2>
+  <aside id="controls" class="glass" popover role="dialog" aria-labelledby="controls-title">
+    <h2 id="controls-title">Map controls
+      <button class="dismiss" aria-label="Close controls" popovertarget="controls" popovertargetaction="hide">×</button>
+    </h2>
     <dl>
+      <dt>Hiker and van actions</dt><dd>Hover or click icon</dd>
       <dt>Rotate</dt><dd><kbd>Q</kbd> <kbd>E</kbd></dd>
       <dt>Satellite view</dt><dd><kbd>Tab</kbd></dd>
-      <dt>Navigation in satellite view</dt><dd><kbd>N</kbd></dd>
       <dt>Zoom up to 4.5×</dt><dd>Scroll or pinch</dd>
       <dt>Pan</dt><dd>Click and drag or <kbd>WASD</kbd></dd>
       <dt>Fit village</dt><dd><kbd>Home</kbd></dd>
@@ -108,45 +108,17 @@
       <dt>Toggle sounds</dt><dd><kbd>M</kbd></dd>
       <dt>Stop moving</dt><dd><kbd>Esc</kbd></dd>
       <dt>Center at 3×</dt><dd><kbd>F</kbd></dd>
-      <dt>Place on open ground</dt><dd><kbd>Shift</kbd> + click</dd>
-      <dt>Tree example</dt><dd><kbd>T</kbd></dd>
-      <dt>Depth inspector</dt><dd><kbd>F3</kbd></dd>
     </dl>
   </aside>
-  <aside id="navigation" class="glass" hidden aria-label="Satellite layers">
-    <button id="navigation-toggle" type="button" aria-pressed="false" aria-controls="navigation-layers" title="Toggle navigation overlay (N)">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg>
-      Navigation <span class="switch" aria-hidden="true"></span>
-    </button>
-    <div id="navigation-layers" hidden>
-      <div class="opacity-label">
-        <label for="navigation-opacity">Opacity</label>
-        <output for="navigation-opacity">60%</output>
-      </div>
-      <input id="navigation-opacity" type="range" min="0" max="100" value="60">
-      <label><input type="checkbox" value="walkable" checked>Walkable areas</label>
-      <label><input type="checkbox" value="roads" checked>Roads</label>
-      <label><input type="checkbox" value="blockers" checked>Blockers</label>
-      <label><input type="checkbox" value="walls" checked>Walls and fences</label>
-      <label><input type="checkbox" value="overhead" checked>Overhead vegetation</label>
-      <label><input type="checkbox" value="uncertain" checked>Uncertain ground</label>
-      <label><input type="checkbox" value="elevation" checked>Elevation overrides</label>
-      <label><input type="checkbox" value="corrections" checked>Manual corrections</label>
-      <p role="status" hidden></p>
-      <div class="layer-actions">
-        <span>Draft</span>
-        <button id="navigation-reload" type="button" title="Read the latest navigation.svg">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></svg>
-          Reload SVG
-        </button>
-      </div>
-    </div>
-  </aside>
   <nav aria-label="Orientation" class="glass">
-    <button id="left" title="Rotate left (Q)" aria-label="Rotate left">
+    <button id="north" class="desktop" aria-label="North">N</button>
+    <button id="east" class="desktop" aria-label="East">E</button>
+    <button id="south" class="desktop" aria-label="South">S</button>
+    <button id="west" class="desktop" aria-label="West">W</button>
+    <button id="left" class="mobile" title="Rotate left (Q)" aria-label="Rotate left">
       <svg viewBox="0 0 24 24"><path d="M3.5 10a8.6 8.6 0 1 1 1.7 7M3.5 4v6h6"/></svg>
     </button>
-    <div id="bearing">
+    <div id="bearing" class="mobile">
       <svg viewBox="0 0 40 40" aria-hidden="true">
         <circle cx="20" cy="20" r="18" stroke="#90a5af" stroke-width="1"/>
         <circle cx="20" cy="20" r="15" stroke="#94a7b0" stroke-width="2.6" stroke-dasharray="1 4.89"/>
@@ -158,14 +130,13 @@
       </svg>
       <div aria-live="polite"><b id="direction"></b><span id="degrees"></span></div>
     </div>
-    <button id="right" title="Rotate right (E)" aria-label="Rotate right">
+    <button id="right" class="mobile" title="Rotate right (E)" aria-label="Rotate right">
       <svg viewBox="0 0 24 24"><path d="M20.5 10a8.6 8.6 0 1 0-1.7 7M20.5 4v6h-6"/></svg>
     </button>
     <span class="divider"></span>
     <button id="action" class="mobile" aria-label="Movement" aria-controls="moves"></button>
     <button aria-label="Satellite" id="satellite" aria-pressed="false" title="Toggle satellite (Tab)">
       <svg viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5zm0 4 9 5 9-5M3 16l9 5 9-5"/></svg>
-      Satellite
     </button>
   </nav>
   <div class="glass mobile tray" id="moves" popover>
@@ -184,10 +155,10 @@
     <button id="sight" class="glass" hidden title="Show all guard sight cones (G)" aria-label="Guard sight cones" aria-pressed="false">
       <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.5"/></svg>
     </button>
-    <button id="hiker" class="glass" hidden title="Show hiker (C)" aria-label="Hiker" aria-pressed="false">
+    <button id="hiker" class="glass" hidden aria-controls="actor-actions" aria-expanded="false" aria-label="Hiker" aria-pressed="false">
       <svg viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="m9 20 3-6 1-6-4 1-1 4m5-5 3 4 3-1m-7 3 4 6m3-10-1 11M6 7l-1 5"/></svg>
     </button>
-    <button id="van" class="glass" hidden title="Select surveillance van (V)" aria-label="Surveillance van" aria-pressed="false">
+    <button id="van" class="glass" hidden aria-controls="actor-actions" aria-expanded="false" aria-label="Surveillance van" aria-pressed="false">
       <svg viewBox="0 0 24 24"><path d="M4 18H2V9h13l5 2 2 4v3h-2m-5 0H9m6-9v5h6M8 9V6m-4-4a6 6 0 0 0 8 4L4 2Zm6 1 1-2"/><circle cx="6.5" cy="18" r="2.4"/><circle cx="17.5" cy="18" r="2.4"/></svg>
     </button>
     <div class="glass">
@@ -198,42 +169,36 @@
       <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
     </button>
   </div>
-  <div id="stances" class="glass" role="group" aria-label="Hiker stance" hidden>
-    <button id="crouch" aria-pressed="false" title="Crouch or stand (X)">Crouch <kbd>X</kbd></button>
-    <button id="crawl" aria-pressed="false" title="Lie down or stand (Z)">Crawl <kbd>Z</kbd></button>
+  <div id="actor-actions" popover role="group" aria-labelledby="actor-name">
+    <div class="glass">
+      <h2 id="actor-name"></h2>
+      <button id="walk">
+        <svg class="drive" viewBox="0 0 24 24"><path d="M4 17H2V6h12v11H9m5-9h4l4 5v4h-2m-6-4h8"/>
+          <circle cx="6.5" cy="17" r="2.5"/><circle cx="17.5" cy="17" r="2.5"/></svg>
+        <span>Walk</span><small>Click</small>
+      </button>
+      <button id="run">
+        <svg class="drive" viewBox="0 0 24 24"><path d="M5 6l6 6-6 6m8-12 6 6-6 6"/></svg>
+        <span>Run</span><small>Double-click</small>
+      </button>
+      <button id="crouch" aria-pressed="false">Crouch <kbd>X</kbd></button>
+      <button id="crawl" aria-pressed="false">Crawl <kbd>Z</kbd></button>
+      <button id="stop" hidden>Stop <kbd>Esc</kbd></button>
+      <hr>
+      <button id="center">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="1"/></svg>
+        Center <kbd>F</kbd>
+      </button>
+      <button id="hide-unit">
+        <svg viewBox="0 0 24 24"><path d="m3 3 18 18M10 5q7-1 12 7l-3 4M6 6l-4 6q6 9 14 6M10 10a3 3 0 0 0 4 4"/></svg>
+        Hide <kbd></kbd>
+      </button>
+    </div>
   </div>
   <div id="hiker-tip" class="glass" hidden>
     <span id="placement" role="status">Click the map to place the hiker</span>
-    <button id="stop" hidden>Stop <kbd>Esc</kbd></button>
-    <button id="center">Center <kbd>F</kbd></button>
-    <button id="tree-example" hidden>Tree example <kbd>T</kbd></button>
   </div>
   <footer hidden><a id="source" target="_blank" rel="noopener"></a><span>·</span><a id="license" target="_blank" rel="noopener"></a></footer>
-  <section id="debug" class="glass" hidden>
-    <h2>Depth inspector <button id="close" aria-label="Close inspector">×</button></h2>
-    <label><input id="depth" type="checkbox" checked> Show depth</label>
-    <select id="layer" aria-label="Inspection layer" hidden>
-      <option value="1">Visible depth</option>
-      <option value="2">Terrain elevation</option>
-      <option value="3">Collision clearance</option>
-      <option value="4">Branch opacity</option>
-      <option value="5">Solid depth</option>
-    </select>
-    <output id="ground"></output>
-    <div id="ramp">Near <span></span> Far</div>
-    <output id="position"></output>
-    <p>Click a surface to place the test sphere, or enter its world coordinates.</p>
-    <form>
-      <div id="coordinates">
-        <label>X<input type="number" step="any" required></label>
-        <label>Y<input type="number" step="any" required></label>
-        <label>Z<input type="number" step="any" required></label>
-      </div>
-      <button type="submit">Place sphere</button>
-      <button type="button" id="clear">Clear</button>
-    </form>
-    <output id="inspection"></output>
-  </section>
   </div>
 </body>
 </html>
