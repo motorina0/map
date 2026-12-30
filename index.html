@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="icon" href="/map/mark.svg">
   <title>Map6</title>
-  <script type="module" crossorigin src="/map/assets/index-0lZ3dZga.js"></script>
-  <link rel="stylesheet" crossorigin href="/map/assets/index-3xyXgCei.css">
+  <script type="module" crossorigin src="/map/assets/index-CXPosuq4.js"></script>
+  <link rel="stylesheet" crossorigin href="/map/assets/index-Oz-veT4Y.css">
 </head>
 <body>
   <canvas tabindex="-1" aria-label="Village map" aria-busy="true"></canvas>
@@ -33,6 +33,11 @@
     <use href="#invalid" stroke="#48191a" stroke-width="5"/>
     <use href="#invalid" stroke="#ff594d" stroke-width="3"/>
   </svg>
+  <div id="landing" hidden aria-hidden="true"></div>
+  <div id="vault" hidden aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="M3 17Q10 -5 21 14m-7-2 7 2 1-7M10 13v7m4-7v7M8 16h8"/></svg>
+    <span></span>
+  </div>
   <div id="doors" aria-hidden="true"></div>
   <div id="paused" class="glass" hidden role="status">Paused</div>
   <div id="entering" class="glass" hidden role="status">
@@ -108,6 +113,7 @@
     <dl class="desktop">
       <dt>Hiker and van actions</dt><dd>Hover or click icon</dd>
       <dt>Pause or resume</dt><dd><kbd>Space</kbd></dd>
+      <dt>Hop or climb</dt><dd>Click a low or medium fence</dd>
       <dt>Enter or exit</dt><dd>Click a marked door</dd>
       <dt>Rotate</dt><dd><kbd>Q</kbd> <kbd>E</kbd></dd>
       <dt>Satellite view</dt><dd><kbd>Tab</kbd></dd>
@@ -132,7 +138,7 @@
       <p>Open <b>•••</b> for zoom, Fit village and the eye button. Tap the eye to toggle all sight cones or tap a guard on the map to toggle one.</p>
       <p>In <b>•••</b>, tap the hiker or van to select it and see its actions. Tap the map to walk or drive. Double-tap to run or drive fast.</p>
       <p>Choose a speed while moving to change it on the current route. When stopped, Run or Drive fast applies to the next destination only.</p>
-      <p>Tap a marked door with the hiker to enter or exit. Pause or resume in Settings.</p>
+      <p>With the hiker selected, tap a marked door to enter or exit, or a low or medium fence to cross it. Pause or resume in Settings.</p>
     </div>
   </aside>
   <nav id="bearing" aria-label="Orientation" class="glass">

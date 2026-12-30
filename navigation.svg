@@ -10529,148 +10529,133 @@
      stroke-linejoin="round"
      opacity="0.5"
      style="display:inline">
-    <g
-       id="junction"
-       transform="translate(1900,2100)">
-      <path
-         d="m 640,854 c -24,-2.66667 -37.33333,3 -40,17 l -23,125 c 42.23019,22.6743 82.40467,53.8678 125.40308,66.5551"
-         id="path3436"
-         sodipodi:nodetypes="cccc" />
-      <path
-         d="M 642.84845,1085.4688 687,1099 M 641.87502,1135.4094 675,1144"
-         id="path3437"
-         sodipodi:nodetypes="cccc" />
-      <path
-         d="M 732.13047,574.83672 C 755.46381,588.17006 751,582 773,600 l 417,371"
-         id="path3438"
-         sodipodi:nodetypes="ccc" />
-      <path
-         d="m 1103,1080 -85,120 -15.0792,-10.7558"
-         id="path3439"
-         sodipodi:nodetypes="ccc" />
-      <path
-         d="m 1181,968 -59,56"
-         id="path3440" />
-      <path
-         d="m 715,674 44,-48 m 209,279 27,-30"
-         id="path3441" />
-      <path
-         d="m 787,399 166,-95 135,46 222,236 -76,60"
-         id="path3442" />
-      <path
-         d="m 800,555 58,50 34,20"
-         id="path3443" />
-      <path
-         d="M 627,353 1026,127 978,69"
-         id="path3444" />
-      <path
-         d="m 465,187 116,133 70,-34"
-         id="path3445" />
-      <path
-         d="m 267,0 82,81 74,-44"
-         id="path3446" />
-      <path
-         d="m 276,359 128,-69 59,66 m -185,12 2,89"
-         id="path3447" />
-      <path
-         d="m 450.43284,713.8961 4.53747,2.07421 L 527,726 501.48671,878.25783"
-         id="path3448"
-         sodipodi:nodetypes="cccc" />
-      <path
-         d="m 450,668 76,-22 -3,-48"
-         id="path3449" />
-      <path
-         d="m 340,898 65,-3 m -116,-36 -1,31 -127,7"
-         id="path3450" />
-      <path
-         d="m 158,1020 141,1"
-         id="path3451"
-         sodipodi:nodetypes="cc" />
-      <path
-         d="m 348,1148 70,6 14,-34 m -54,91 35.33761,3.0461 -29.47054,79.8746"
-         id="path3452"
-         sodipodi:nodetypes="cccccc" />
-      <path
-         d="m 501,1246 77,11"
-         id="path3453" />
+    <g id="fence-low" inkscape:label="Low" inkscape:groupmode="layer" stroke="#00b8a9">
+      <path id="path3439" data-height="0.344" d="M 1103,1080 l -85,120" transform="translate(1900,2100)" />
+      <path id="path3439-1" data-height="0.363" d="M 1018,1200 l -15.0792,-10.7558" transform="translate(1900,2100)" />
+      <path id="path3440" data-height="0.438" d="M 1181,968 l -59,56" transform="translate(1900,2100)" />
+      <path id="path3446" data-height="0.720" d="M 267,0 l 82,81" transform="translate(1900,2100)" />
+      <path id="path3447" data-height="0.796" d="M 276,359 l 128,-69" transform="translate(1900,2100)" />
+      <path id="path3453" data-height="0.563" d="M 501,1246 l 77,11" transform="translate(1900,2100)" />
+      <path id="path3459-3" data-height="0.627" d="M 581,440 l 29,-2" transform="matrix(1.4,0,0,1.4,2700,800)" stroke-width="4" />
+      <path id="path3463-1" data-height="0.544" d="M 118,201 L 87,349" transform="matrix(1.4,0,0,1.4,1600,3400)" stroke-width="4" />
+      <path id="path3463-3" data-height="0.606" d="M 60,561 L 55,610" transform="matrix(1.4,0,0,1.4,1600,3400)" stroke-width="4" />
+      <path id="path3466-1" data-height="0.651" d="M 599,175 l -22,88" transform="matrix(1.4,0,0,1.4,1600,3400)" stroke-width="4" />
+      <path id="path3467-1" data-height="0.472" d="M 690,403 l 132,35" transform="matrix(1.4,0,0,1.4,1600,3400)" stroke-width="4" />
+      <path id="path3468-3" data-height="0.469" d="M 846,343 l -62,240" transform="matrix(1.4,0,0,1.4,1600,3400)" stroke-width="4" />
+      <path id="path3469-1" data-height="0.317" d="M 795,163 l -8,44" transform="matrix(1.4,0,0,1.4,1600,3400)" stroke-width="4" />
+      <path id="path3469-3" data-height="0.363" d="M 745,158 l -9,30" transform="matrix(1.4,0,0,1.4,1600,3400)" stroke-width="4" />
+      <path id="path3471-3" data-height="0.500" d="M 593,284 l 79,-72" transform="matrix(1.4,0,0,1.4,1200,1200)" stroke-width="4" />
+      <path id="path3472-1" data-height="0.789" d="M 667,335 l 84,-75" transform="matrix(1.4,0,0,1.4,1200,1200)" stroke-width="4" />
+      <path id="path3473-1" data-height="0.786" d="M 397,338 l 59,47" transform="matrix(1.4,0,0,1.4,1200,1200)" stroke-width="4" />
+      <path id="path3473-3" data-height="0.504" d="M 421,364 l 64,-59" transform="matrix(1.4,0,0,1.4,1200,1200)" stroke-width="4" />
     </g>
-    <g
-       id="north-gardens"
-       transform="matrix(1.4,0,0,1.4,2700,800)"
-       stroke-width="4">
-      <path
-         d="m 2,91 197,261 52,43 151,183 30,98"
-         id="path3454" />
-      <path
-         d="m 63,79 -39,31 m 82,27 -45,30 m 103,46 -50,25 m 86,21 -43,40 m 85,8 -43,44 m 89,9 -37,35"
-         id="path3455" />
-      <path
-         d="m 307,125 72,86 m -73,49 60,-49"
-         id="path3456" />
-      <path
-         d="m 375,347 q -5,-26 17,-36 l 94,-83"
-         id="path3457" />
-      <path
-         d="m 382,377 70,89 q 17,18 36,0 L 620,349"
-         id="path3458" />
-      <path
-         d="m 501,588 -2,-96 m 67,93 2,-48 40,1 m -27,-98 29,-2 7,151"
-         id="path3459" />
-      <path
-         d="m 650,455 1,72 107,4 m -46,-128 21,183"
-         id="path3460" />
-      <path
-         d="m 742,310 89,78 m -4,-13 43,-26 -14,-60 90,-61 -55,-50 -41,43"
-         id="path3461" />
-      <path
-         d="m 928,392 85,102 -121,83 -56,-107"
-         id="path3462" />
+    <g id="fence-medium" inkscape:label="Medium" inkscape:groupmode="layer" stroke="#ff9800">
+      <path id="path3436" data-height="1.227" d="M 640,854 c -24,-2.66667 -37.3333,3 -40,17" transform="translate(1900,2100)" />
+      <path id="path3441-1" data-height="1.341" d="M 968,905 l 27,-30" transform="translate(1900,2100)" />
+      <path id="path3448-1" data-height="1.081" d="M 454.97,715.97 L 527,726" transform="translate(1900,2100)" />
+      <path id="path3448-2" data-height="0.961" d="M 527,726 L 501.487,878.258" transform="translate(1900,2100)" />
+      <path id="path3449" data-height="1.210" d="M 450,668 l 76,-22" transform="translate(1900,2100)" />
+      <path id="path3454-1" data-height="0.815" d="M 199,352 l 52,43" transform="matrix(1.4,0,0,1.4,2700,800)" stroke-width="4" />
+      <path id="path3454-2" data-height="1.361" d="M 251,395 l 151,183" transform="matrix(1.4,0,0,1.4,2700,800)" stroke-width="4" />
+      <path id="path3455-4" data-height="0.853" d="M 242,307 l -43,44" transform="matrix(1.4,0,0,1.4,2700,800)" stroke-width="4" />
+      <path id="path3458" data-height="0.973" d="M 382,377 l 70,89" transform="matrix(1.4,0,0,1.4,2700,800)" stroke-width="4" />
+      <path id="path3461-4" data-height="1.012" d="M 946,228 l -55,-50" transform="matrix(1.4,0,0,1.4,2700,800)" stroke-width="4" />
+      <path id="path3463-2" data-height="0.832" d="M 87,349 L 60,561" transform="matrix(1.4,0,0,1.4,1600,3400)" stroke-width="4" />
+      <path id="path3464-1" data-height="0.945" d="M 96,345 l 121,3" transform="matrix(1.4,0,0,1.4,1600,3400)" stroke-width="4" />
+      <path id="path3466-2" data-height="0.832" d="M 577,263 l -88,-15" transform="matrix(1.4,0,0,1.4,1600,3400)" stroke-width="4" />
+      <path id="path3468" data-height="1.273" d="M 880,42 L 845,158" transform="matrix(1.4,0,0,1.4,1600,3400)" stroke-width="4" />
+      <path id="path3468-1" data-height="1.205" d="M 845,158 L 744,144" transform="matrix(1.4,0,0,1.4,1600,3400)" stroke-width="4" />
+      <path id="path3468-2" data-height="1.110" d="M 906,45 L 874,231" transform="matrix(1.4,0,0,1.4,1600,3400)" stroke-width="4" />
+      <path id="path3472-2" data-height="0.811" d="M 720,395 l 65,-47" transform="matrix(1.4,0,0,1.4,1200,1200)" stroke-width="4" />
+      <path id="path3473" data-height="1.093" d="M 362,286 l 35,52" transform="matrix(1.4,0,0,1.4,1200,1200)" stroke-width="4" />
+      <path id="path3474" data-height="1.081" d="M 6,422 l 144,52" transform="matrix(1.4,0,0,1.4,1200,1200)" stroke-width="4" />
+      <path id="survey-1" data-height="1.144" d="M 3065,2429 L 3207,2555" />
+      <path id="survey-3" data-height="0.889" d="M 2169,3385 L 2267,3385" />
+      <path id="survey-6" data-height="0.812" d="M 2963,3267 L 3003,3219" />
+      <path id="garden-picket-fence" data-height="1.200" d="M 3126,3227 L 3102,3255" stroke-width="10" />
     </g>
-    <g
-       id="south-gardens"
-       transform="matrix(1.4,0,0,1.4,1600,3400)"
-       stroke-width="4">
-      <path
-         d="M 152,12 118,201 87,349 60,561 55,610"
-         id="path3463" />
-      <path
-         d="m 113,204 240,27 m -257,114 121,3 m -153,216 131,5"
-         id="path3464" />
-      <path
-         d="m 250,514 -14,55 m 42,143 8,-96"
-         id="path3465" />
-      <path
-         d="m 526,111 21,-74 m 52,138 -22,88 -88,-15"
-         id="path3466" />
-      <path
-         d="m 490,269 219,35 m -19,99 132,35"
-         id="path3467" />
-      <path
-         d="M 880,42 845,158 744,144 M 906,45 874,231 m -28,112 -62,240"
-         id="path3468" />
-      <path
-         d="m 738,154 118,16 m -61,-7 -8,44 m -13,-48 -12,43 m -17,-44 -9,30"
-         id="path3469" />
-      <path
-         d="m 497,564 99,24 -19,147"
-         id="path3470" />
-    </g>
-    <g
-       id="west-gardens"
-       transform="matrix(1.4,0,0,1.4,1200,1200)"
-       stroke-width="4">
-      <path
-         d="m 461,95 95,71 -30,35 m 52,-21 -36,37 m 51,67 79,-72"
-         id="path3471" />
-      <path
-         d="m 607,296 89,-74 m -29,113 84,-75 m -31,135 65,-47 m -11,126 54,-41"
-         id="path3472" />
-      <path
-         d="m 362,286 35,52 59,47 m -63,-49 73,-55 m -45,83 64,-59"
-         id="path3473" />
-      <path
-         d="m 6,422 144,52 m 1,-51 32,-45 45,24 m -145,44 28,-48"
-         id="path3474" />
+    <g id="fence-high" inkscape:label="High or uncertain" inkscape:groupmode="layer" stroke="#ce2479">
+      <path id="path3436-1" data-height="1.403" d="M 600,871 l -23,125" transform="translate(1900,2100)" />
+      <path id="path3436-2" data-height="1.408" d="M 577,996 c 42.2302,22.6743 82.4047,53.8678 125.403,66.5551" transform="translate(1900,2100)" />
+      <path id="path3437" d="M 642.848,1085.47 L 687,1099" transform="translate(1900,2100)" />
+      <path id="path3437-1" data-height="3.473" d="M 641.875,1135.41 L 675,1144" transform="translate(1900,2100)" />
+      <path id="path3438" data-height="3.459" d="M 732.13,574.837 C 755.464,588.17 751,582 773,600" transform="translate(1900,2100)" />
+      <path id="path3438-1" data-height="2.051" d="M 773,600 l 417,371" transform="translate(1900,2100)" />
+      <path id="path3441" data-height="3.967" d="M 715,674 l 44,-48" transform="translate(1900,2100)" />
+      <path id="path3442" data-height="1.981" d="M 787,399 l 166,-95" transform="translate(1900,2100)" />
+      <path id="path3442-1" data-height="3.328" d="M 953,304 l 135,46" transform="translate(1900,2100)" />
+      <path id="path3442-2" d="M 1088,350 l 222,236" transform="translate(1900,2100)" />
+      <path id="path3442-3" d="M 1310,586 l -76,60" transform="translate(1900,2100)" />
+      <path id="path3443" d="M 800,555 l 58,50" transform="translate(1900,2100)" />
+      <path id="path3443-1" d="M 858,605 l 34,20" transform="translate(1900,2100)" />
+      <path id="path3444" data-height="2.116" d="M 627,353 L 1026,127" transform="translate(1900,2100)" />
+      <path id="path3444-1" data-height="2.625" d="M 1026,127 L 978,69" transform="translate(1900,2100)" />
+      <path id="path3445" data-height="2.194" d="M 465,187 l 116,133" transform="translate(1900,2100)" />
+      <path id="path3445-1" data-height="3.874" d="M 581,320 l 70,-34" transform="translate(1900,2100)" />
+      <path id="path3446-1" d="M 349,81 l 74,-44" transform="translate(1900,2100)" />
+      <path id="path3447-1" data-height="1.909" d="M 404,290 l 59,66" transform="translate(1900,2100)" />
+      <path id="path3447-2" data-height="2.782" d="M 278,368 l 2,89" transform="translate(1900,2100)" />
+      <path id="path3448" d="M 450.433,713.896 l 4.53747,2.07421" transform="translate(1900,2100)" />
+      <path id="path3449-1" data-height="2.455" d="M 526,646 l -3,-48" transform="translate(1900,2100)" />
+      <path id="path3450" data-height="3.913" d="M 340,898 l 65,-3" transform="translate(1900,2100)" />
+      <path id="path3450-1" data-height="3.964" d="M 289,859 l -1,31" transform="translate(1900,2100)" />
+      <path id="path3450-2" data-height="1.686" d="M 288,890 l -127,7" transform="translate(1900,2100)" />
+      <path id="path3451" data-height="3.167" d="M 158,1020 l 141,1" transform="translate(1900,2100)" />
+      <path id="path3452" data-height="3.967" d="M 348,1148 l 70,6" transform="translate(1900,2100)" />
+      <path id="path3452-1" data-height="3.605" d="M 418,1154 l 14,-34" transform="translate(1900,2100)" />
+      <path id="path3452-2" d="M 378,1211 l 35.3376,3.0461" transform="translate(1900,2100)" />
+      <path id="path3452-3" data-height="3.659" d="M 413.338,1214.05 l -29.4705,79.8746" transform="translate(1900,2100)" />
+      <path id="path3454" d="M 2,91 l 197,261" transform="matrix(1.4,0,0,1.4,2700,800)" stroke-width="4" />
+      <path id="path3454-3" d="M 402,578 l 30,98" transform="matrix(1.4,0,0,1.4,2700,800)" stroke-width="4" />
+      <path id="path3455" d="M 63,79 l -39,31" transform="matrix(1.4,0,0,1.4,2700,800)" stroke-width="4" />
+      <path id="path3455-1" d="M 106,137 l -45,30" transform="matrix(1.4,0,0,1.4,2700,800)" stroke-width="4" />
+      <path id="path3455-2" d="M 164,213 l -50,25" transform="matrix(1.4,0,0,1.4,2700,800)" stroke-width="4" />
+      <path id="path3455-3" d="M 200,259 l -43,40" transform="matrix(1.4,0,0,1.4,2700,800)" stroke-width="4" />
+      <path id="path3455-5" d="M 288,360 l -37,35" transform="matrix(1.4,0,0,1.4,2700,800)" stroke-width="4" />
+      <path id="path3456" d="M 307,125 l 72,86" transform="matrix(1.4,0,0,1.4,2700,800)" stroke-width="4" />
+      <path id="path3456-1" data-height="2.467" d="M 306,260 l 60,-49" transform="matrix(1.4,0,0,1.4,2700,800)" stroke-width="4" />
+      <path id="path3457" d="M 375,347 q -5,-26 17,-36" transform="matrix(1.4,0,0,1.4,2700,800)" stroke-width="4" />
+      <path id="path3457-1" d="M 392,311 l 94,-83" transform="matrix(1.4,0,0,1.4,2700,800)" stroke-width="4" />
+      <path id="path3458-1" d="M 452,466 q 17,18 36,0" transform="matrix(1.4,0,0,1.4,2700,800)" stroke-width="4" />
+      <path id="path3458-2" data-height="2.200" d="M 488,466 L 620,349" transform="matrix(1.4,0,0,1.4,2700,800)" stroke-width="4" />
+      <path id="path3459" d="M 501,588 l -2,-96" transform="matrix(1.4,0,0,1.4,2700,800)" stroke-width="4" />
+      <path id="path3459-1" d="M 566,585 l 2,-48" transform="matrix(1.4,0,0,1.4,2700,800)" stroke-width="4" />
+      <path id="path3459-2" d="M 568,537 l 40,1" transform="matrix(1.4,0,0,1.4,2700,800)" stroke-width="4" />
+      <path id="path3459-4" d="M 610,438 l 7,151" transform="matrix(1.4,0,0,1.4,2700,800)" stroke-width="4" />
+      <path id="path3460" d="M 650,455 l 1,72" transform="matrix(1.4,0,0,1.4,2700,800)" stroke-width="4" />
+      <path id="path3460-1" d="M 651,527 l 107,4" transform="matrix(1.4,0,0,1.4,2700,800)" stroke-width="4" />
+      <path id="path3460-2" d="M 712,403 l 21,183" transform="matrix(1.4,0,0,1.4,2700,800)" stroke-width="4" />
+      <path id="path3461" d="M 742,310 l 89,78" transform="matrix(1.4,0,0,1.4,2700,800)" stroke-width="4" />
+      <path id="path3461-1" data-height="2.310" d="M 827,375 l 43,-26" transform="matrix(1.4,0,0,1.4,2700,800)" stroke-width="4" />
+      <path id="path3461-2" data-height="2.548" d="M 870,349 l -14,-60" transform="matrix(1.4,0,0,1.4,2700,800)" stroke-width="4" />
+      <path id="path3461-3" d="M 856,289 l 90,-61" transform="matrix(1.4,0,0,1.4,2700,800)" stroke-width="4" />
+      <path id="path3461-5" data-height="2.182" d="M 891,178 l -41,43" transform="matrix(1.4,0,0,1.4,2700,800)" stroke-width="4" />
+      <path id="path3462" d="M 928,392 l 85,102" transform="matrix(1.4,0,0,1.4,2700,800)" stroke-width="4" />
+      <path id="path3462-1" data-height="2.409" d="M 1013,494 l -121,83" transform="matrix(1.4,0,0,1.4,2700,800)" stroke-width="4" />
+      <path id="path3462-2" data-height="2.460" d="M 892,577 l -56,-107" transform="matrix(1.4,0,0,1.4,2700,800)" stroke-width="4" />
+      <path id="path3463" data-height="1.567" d="M 152,12 L 118,201" transform="matrix(1.4,0,0,1.4,1600,3400)" stroke-width="4" />
+      <path id="path3464" data-height="2.094" d="M 113,204 l 240,27" transform="matrix(1.4,0,0,1.4,1600,3400)" stroke-width="4" />
+      <path id="path3464-2" data-height="1.589" d="M 64,564 l 131,5" transform="matrix(1.4,0,0,1.4,1600,3400)" stroke-width="4" />
+      <path id="path3465" d="M 250,514 l -14,55" transform="matrix(1.4,0,0,1.4,1600,3400)" stroke-width="4" />
+      <path id="path3465-1" d="M 278,712 l 8,-96" transform="matrix(1.4,0,0,1.4,1600,3400)" stroke-width="4" />
+      <path id="path3466" d="M 526,111 l 21,-74" transform="matrix(1.4,0,0,1.4,1600,3400)" stroke-width="4" />
+      <path id="path3467" data-height="2.132" d="M 490,269 l 219,35" transform="matrix(1.4,0,0,1.4,1600,3400)" stroke-width="4" />
+      <path id="path3469" data-height="1.516" d="M 738,154 l 118,16" transform="matrix(1.4,0,0,1.4,1600,3400)" stroke-width="4" />
+      <path id="path3469-2" d="M 774,159 l -12,43" transform="matrix(1.4,0,0,1.4,1600,3400)" stroke-width="4" />
+      <path id="path3470" d="M 497,564 l 99,24" transform="matrix(1.4,0,0,1.4,1600,3400)" stroke-width="4" />
+      <path id="path3470-1" d="M 596,588 l -19,147" transform="matrix(1.4,0,0,1.4,1600,3400)" stroke-width="4" />
+      <path id="path3471" d="M 461,95 l 95,71" transform="matrix(1.4,0,0,1.4,1200,1200)" stroke-width="4" />
+      <path id="path3471-1" data-height="1.467" d="M 556,166 l -30,35" transform="matrix(1.4,0,0,1.4,1200,1200)" stroke-width="4" />
+      <path id="path3471-2" d="M 578,180 l -36,37" transform="matrix(1.4,0,0,1.4,1200,1200)" stroke-width="4" />
+      <path id="path3472" d="M 607,296 l 89,-74" transform="matrix(1.4,0,0,1.4,1200,1200)" stroke-width="4" />
+      <path id="path3472-3" d="M 774,474 l 54,-41" transform="matrix(1.4,0,0,1.4,1200,1200)" stroke-width="4" />
+      <path id="path3473-2" d="M 393,336 l 73,-55" transform="matrix(1.4,0,0,1.4,1200,1200)" stroke-width="4" />
+      <path id="path3474-1" d="M 151,423 l 32,-45" transform="matrix(1.4,0,0,1.4,1200,1200)" stroke-width="4" />
+      <path id="path3474-2" data-height="1.510" d="M 183,378 l 45,24" transform="matrix(1.4,0,0,1.4,1200,1200)" stroke-width="4" />
+      <path id="path3474-3" d="M 83,446 l 28,-48" transform="matrix(1.4,0,0,1.4,1200,1200)" stroke-width="4" />
+      <path id="survey-2" data-height="2.119" d="M 2867,2281 L 2919,2369" />
+      <path id="survey-4" data-height="1.509" d="M 2863,3209 L 2921,3263" />
+      <path id="survey-5" data-height="1.405" d="M 3341,1441 L 3411,1403" />
     </g>
   </g>
   <g
