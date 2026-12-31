@@ -2,9 +2,9 @@
   "map": "Snow-covered Village",
   "buildings": ["house"],
   "camera": { "view": "B", "focus": [2574.04, 2620.79], "span": [597.3333, 309.3333] },
-  "hiker": { "at": [2367.5, 2556], "heading": 45 },
-  "astrid": { "at": [2375.5, 2535], "heading": -35 },
-  "van": { "at": [2766, 2408], "heading": -73 },
+  "hiker": { "at": [2784, 2420], "heading": -63 },
+  "astrid": { "at": [2768, 2432], "heading": -62 },
+  "van": { "at": [2850, 2353], "heading": -73 },
   "showCones": true,
   "guards": [
     {
