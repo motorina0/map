@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="icon" href="/map/mark.svg">
   <title>Map6</title>
-  <script type="module" crossorigin src="/map/assets/index-BGj_CRGk.js"></script>
-  <link rel="stylesheet" crossorigin href="/map/assets/index-CGDVJ7jM.css">
+  <script type="module" crossorigin src="/map/assets/index-DTs3gh1R.js"></script>
+  <link rel="stylesheet" crossorigin href="/map/assets/index-BQTlv-HR.css">
 </head>
 <body>
   <canvas tabindex="-1" aria-label="Village map" aria-busy="true"></canvas>
@@ -106,6 +106,16 @@
       </svg>
       Sound <kbd>M</kbd><span class="switch" aria-hidden="true"></span>
     </button>
+    <div class="volume" hidden>
+      <label for="music-volume">Music</label>
+      <output for="music-volume"></output>
+      <input id="music-volume" type="range" min="0" max="100">
+    </div>
+    <div class="volume" hidden>
+      <label for="effects-volume">Sound effects</label>
+      <output for="effects-volume"></output>
+      <input id="effects-volume" type="range" min="0" max="100">
+    </div>
     <button id="help" popovertarget="controls" title="Map controls (?)">
       <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M9 15h6"/></svg>
       Controls <kbd>?</kbd>
