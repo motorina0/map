@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="icon" href="/map/mark.svg">
   <title>Map6</title>
-  <script type="module" crossorigin src="/map/assets/index-CzcmjRh1.js"></script>
-  <link rel="stylesheet" crossorigin href="/map/assets/index-Oz-veT4Y.css">
+  <script type="module" crossorigin src="/map/assets/index-BBTQ4zF9.js"></script>
+  <link rel="stylesheet" crossorigin href="/map/assets/index-Djp8Nyl5.css">
 </head>
 <body>
   <canvas tabindex="-1" aria-label="Village map" aria-busy="true"></canvas>
@@ -47,9 +47,13 @@
   <div id="door-retry" class="glass" hidden role="alert">
     Door unavailable <button>Retry</button>
   </div>
-  <div id="detection" hidden>
+  <div id="detection" class="detection" hidden>
     <span role="status"></span>
     <progress aria-label="Guard suspicion" value="0"></progress>
+  </div>
+  <div id="astrid-detection" class="detection" hidden>
+    <span role="status"></span>
+    <progress aria-label="Astrid suspicion" value="0"></progress>
   </div>
   <div id="tools">
     <button class="glass" aria-label="Settings" title="Settings and controls (?)" popovertarget="settings">
@@ -111,7 +115,7 @@
       <button class="dismiss" aria-label="Close controls" popovertarget="controls" popovertargetaction="hide">×</button>
     </h2>
     <dl class="desktop">
-      <dt>Hiker and van actions</dt><dd>Hover or click icon</dd>
+      <dt>Unit actions</dt><dd>Hover or click icon</dd>
       <dt>Pause or resume</dt><dd><kbd>Space</kbd></dd>
       <dt>Hop or climb</dt><dd>Click a low or medium fence</dd>
       <dt>Enter or exit</dt><dd>Click a marked door</dd>
@@ -123,6 +127,7 @@
       <dt>Starting camera</dt><dd><kbd>Shift</kbd> + <kbd>Home</kbd></dd>
       <dt>Show one guard’s sight</dt><dd>Click the guard</dd>
       <dt>Toggle all guard sight cones</dt><dd><kbd>G</kbd></dd>
+      <dt>Hiker, Astrid, van</dt><dd><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dd>
       <dt>Select or hide hiker</dt><dd><kbd>C</kbd></dd>
       <dt>Select or hide van</dt><dd><kbd>V</kbd></dd>
       <dt>Walk or drive</dt><dd>Click</dd>
@@ -136,9 +141,9 @@
     <div id="touch-help" class="mobile">
       <p>Drag to pan and pinch to zoom. Tap N, E, S or W to change views. Tap the layers button to switch to satellite and back.</p>
       <p>Open <b>•••</b> for zoom, Fit village and the eye button. Tap the eye to toggle all sight cones or tap a guard on the map to toggle one.</p>
-      <p>In <b>•••</b>, tap the hiker or van to select it and see its actions. Tap the map to walk or drive. Double-tap to run or drive fast.</p>
+      <p>In <b>•••</b>, tap a portrait or the van to see its actions. Tap a unit on the map to select it. Tap the map to walk or drive. Double-tap to run or drive fast.</p>
       <p>Choose a speed while moving to change it on the current route. When stopped, Run or Drive fast applies to the next destination only.</p>
-      <p>With the hiker selected, tap a marked door to enter or exit, or a low or medium fence to cross it. Pause or resume in Settings.</p>
+      <p>With either agent selected, tap a marked door to enter or exit, or a low or medium fence to cross it. Pause or resume in Settings.</p>
     </div>
   </aside>
   <nav id="bearing" aria-label="Orientation" class="glass">
@@ -160,10 +165,14 @@
       <button id="sight" class="glass" hidden title="Show all guard sight cones (G)" aria-label="Guard sight cones" aria-pressed="false">
         <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.5"/></svg>
       </button>
-      <button id="hiker" class="glass" hidden aria-controls="actor-actions" aria-expanded="false" aria-label="Hiker" aria-pressed="false">
-        <svg viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="m9 20 3-6 1-6-4 1-1 4m5-5 3 4 3-1m-7 3 4 6m3-10-1 11M6 7l-1 5"/></svg>
+      <button id="hiker" class="glass portrait" hidden aria-controls="actor-actions" aria-expanded="false" aria-label="Hiker" aria-pressed="false" aria-keyshortcuts="1" title="Hiker (1)">
+        <span class="face" aria-hidden="true"></span><kbd aria-hidden="true">1</kbd>
       </button>
-      <button id="van" class="glass" hidden aria-controls="actor-actions" aria-expanded="false" aria-label="Surveillance van" aria-pressed="false">
+      <button id="astrid" class="glass portrait" hidden aria-controls="actor-actions" aria-expanded="false" aria-label="Astrid" aria-pressed="false" aria-keyshortcuts="2" title="Astrid (2)">
+        <span class="face" aria-hidden="true"></span><kbd aria-hidden="true">2</kbd>
+      </button>
+      <button id="van" class="glass" hidden aria-controls="actor-actions" aria-expanded="false" aria-label="Surveillance van" aria-pressed="false" aria-keyshortcuts="3" title="Surveillance van (3)">
+        <kbd aria-hidden="true">3</kbd>
         <svg viewBox="0 0 24 24"><path d="M4 18H2V9h13l5 2 2 4v3h-2m-5 0H9m6-9v5h6M8 9V6m-4-4a6 6 0 0 0 8 4L4 2Zm6 1 1-2"/><circle cx="6.5" cy="18" r="2.4"/><circle cx="17.5" cy="18" r="2.4"/></svg>
       </button>
       <div class="glass">
