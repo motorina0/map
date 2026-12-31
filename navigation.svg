@@ -10683,6 +10683,14 @@
        id="lane-junction"
        data-y="-0.044"
        points="2267,3184 2359,3181 2354,3200 2267,3203 " />
+    <!-- Interpolate the western field threshold between the measured rows at 3132 and 3144. -->
+    <g id="western-field-grade" stroke="none">
+      <rect x="1686" y="3134" width="2" height="2" data-y="-0.0452772" />
+      <rect x="1686" y="3136" width="2" height="2" data-y="-0.0415238" />
+      <rect x="1686" y="3138" width="2" height="2" data-y="-0.0377703" />
+      <rect x="1686" y="3140" width="2" height="2" data-y="-0.0340169" />
+      <rect x="1686" y="3142" width="2" height="2" data-y="-0.0302634" />
+    </g>
     <polygon
        id="west-lane-ground"
        data-y="-0.015"
