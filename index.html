@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="icon" href="/map/mark.svg">
   <title>Map6</title>
-  <script type="module" crossorigin src="/map/assets/index-DgVACCXl.js"></script>
-  <link rel="stylesheet" crossorigin href="/map/assets/index-BQTlv-HR.css">
+  <script type="module" crossorigin src="/map/assets/index-D7AnQ7Ll.js"></script>
+  <link rel="stylesheet" crossorigin href="/map/assets/index-CLAlp7SA.css">
 </head>
 <body>
   <canvas tabindex="-1" aria-label="Village map" aria-busy="true"></canvas>
@@ -67,6 +67,9 @@
     <span></span>
   </div>
   <div id="doors" aria-hidden="true"></div>
+  <button id="board" hidden aria-label="Enter van" aria-keyshortcuts="B" title="Enter van (B) · Double-click to run">
+    <svg viewBox="0 0 24 24"><path d="M10 7V3h11v18H10v-4M2 12h14m-4-4 4 4-4 4"/></svg>
+  </button>
   <div id="paused" class="glass" hidden role="status">Paused</div>
   <div id="entering" class="glass" hidden role="status">
     <strong>Entering house…</strong><output>0%</output>
@@ -158,6 +161,8 @@
       <dt>Preview noise</dt><dd>Hover over a fence</dd>
       <dt>Hop or climb</dt><dd>Click a low or medium fence</dd>
       <dt>Enter or exit</dt><dd>Click a marked door</dd>
+      <dt>Enter parked van</dt><dd>Door icon or <kbd>B</kbd></dd>
+      <dt>Leave van</dt><dd>Select passenger and click ground</dd>
       <dt>Rotate</dt><dd><kbd>Q</kbd> <kbd>E</kbd></dd>
       <dt>Satellite view</dt><dd><kbd>Tab</kbd></dd>
       <dt>Zoom up to 4.5×</dt><dd>Scroll or pinch</dd>
@@ -178,6 +183,7 @@
       <dt>Center at 3×</dt><dd><kbd>F</kbd></dd>
     </dl>
     <div id="touch-help" class="mobile">
+      <p>Tap the door icon above a parked van to board. Select a passenger and tap the ground to get out and walk there.</p>
       <p>Drag to pan and pinch to zoom. Tap N, E, S or W to change views. Tap the layers button to switch to satellite and back.</p>
       <p>Open <b>•••</b> and tap the eye to toggle all sight cones. Tap a guard on the map to toggle one.</p>
       <p>In <b>•••</b>, tap a portrait or the van to see its actions. Tap a unit on the map to select it. Tap the map to walk or drive. Double-tap to run or drive fast.</p>
@@ -207,14 +213,16 @@
         <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.5"/></svg>
       </button>
       <button id="hiker" class="glass portrait" hidden aria-controls="actor-actions" aria-expanded="false" aria-label="Hiker" aria-pressed="false" aria-keyshortcuts="1" title="Hiker (1)">
-        <span class="face" aria-hidden="true"></span><kbd aria-hidden="true">1</kbd>
+        <span class="face" aria-hidden="true"></span>
+        <svg class="passenger" viewBox="0 0 24 24" aria-hidden="true"><use href="#van-symbol"/></svg><kbd aria-hidden="true">1</kbd>
       </button>
       <button id="astrid" class="glass portrait" hidden aria-controls="actor-actions" aria-expanded="false" aria-label="Astrid" aria-pressed="false" aria-keyshortcuts="2" title="Astrid (2)">
-        <span class="face" aria-hidden="true"></span><kbd aria-hidden="true">2</kbd>
+        <span class="face" aria-hidden="true"></span>
+        <svg class="passenger" viewBox="0 0 24 24" aria-hidden="true"><use href="#van-symbol"/></svg><kbd aria-hidden="true">2</kbd>
       </button>
       <button id="van" class="glass" hidden aria-controls="actor-actions" aria-expanded="false" aria-label="Surveillance van" aria-pressed="false" aria-keyshortcuts="3" title="Surveillance van (3)">
         <kbd aria-hidden="true">3</kbd>
-        <svg viewBox="0 0 24 24"><path d="M4 18H2V9h13l5 2 2 4v3h-2m-5 0H9m6-9v5h6M8 9V6m-4-4a6 6 0 0 0 8 4L4 2Zm6 1 1-2"/><circle cx="6.5" cy="18" r="2.4"/><circle cx="17.5" cy="18" r="2.4"/></svg>
+        <svg id="van-symbol" viewBox="0 0 24 24"><path d="M4 18H2V9h13l5 2 2 4v3h-2m-5 0H9m6-9v5h6M8 9V6m-4-4a6 6 0 0 0 8 4L4 2Zm6 1 1-2"/><circle cx="6.5" cy="18" r="2.4"/><circle cx="17.5" cy="18" r="2.4"/></svg>
       </button>
       <div class="glass desktop">
         <button id="in" title="Zoom in (+)" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
