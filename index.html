@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="icon" href="/map/mark.svg">
   <title>Map6</title>
-  <script type="module" crossorigin src="/map/assets/index-BLSN_UTE.js"></script>
-  <link rel="stylesheet" crossorigin href="/map/assets/index-Djp8Nyl5.css">
+  <script type="module" crossorigin src="/map/assets/index-ZEdWMmRg.js"></script>
+  <link rel="stylesheet" crossorigin href="/map/assets/index-CWsBWs1Z.css">
 </head>
 <body>
   <canvas tabindex="-1" aria-label="Village map" aria-busy="true"></canvas>
@@ -33,6 +33,34 @@
     <use href="#invalid" stroke="#48191a" stroke-width="5"/>
     <use href="#invalid" stroke="#ff594d" stroke-width="3"/>
   </svg>
+  <div id="sound-cues" aria-hidden="true">
+    <svg class="sound-field">
+      <defs>
+        <symbol id="cue-guard" viewBox="0 0 24 24">
+          <path d="M5 10 2 6l10-4 10 4-3 4v2H5zM5 10h14M7 12v3a5 5 0 0 0 10 0v-3M4 22l4-3m8 0 4 3M12 6v1"/>
+        </symbol>
+        <symbol id="cue-dog" viewBox="0 0 24 24">
+          <path d="M4 11 3 2l6 5q3-1 6 0l6-5-1 9v4l-5 5q-3 3-6 0l-5-5zM8 12l1 1m7-1-1 1M10 16h4l-2 2zM12 18v2"/>
+        </symbol>
+        <symbol id="cue-ear" viewBox="0 0 24 24">
+          <path d="M3 9a7 7 0 1 1 13 3.6c-1.6 2.8-4 3.1-4.9 6.1A3.8 3.8 0 0 1 4 18M6.5 9a3.5 3.5 0 1 1 6.7 1.5M7 9q5 1 1 5"/>
+        </symbol>
+        <symbol id="cue-steps" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+          <path d="M4 15Q0 5 6 5q5-1 4 10zm.5 2h5v2q0 4-4.5 2zM14 11Q12 1 18 1q5 1 2 11zm0 2 5 .8-.7 3q-4 2-4.3-1z"/>
+        </symbol>
+      </defs>
+      <g id="sound-ranges">
+        <path class="range guard"/><path class="range dog"/>
+      </g>
+      <g id="ripples"></g>
+    </svg>
+    <div id="range-icons" hidden>
+      <span class="guard"><svg><use href="#cue-guard"/></svg></span>
+      <span class="dog"><svg><use href="#cue-dog"/></svg></span>
+    </div>
+    <div id="listeners"></div>
+    <div id="sound-edges"></div>
+  </div>
   <div id="landing" hidden aria-hidden="true"></div>
   <div id="vault" hidden aria-hidden="true">
     <svg viewBox="0 0 24 24"><path d="M3 17Q10 -5 21 14m-7-2 7 2 1-7M10 13v7m4-7v7M8 16h8"/></svg>
@@ -117,6 +145,7 @@
     <dl class="desktop">
       <dt>Unit actions</dt><dd>Hover or click icon</dd>
       <dt>Pause or resume</dt><dd><kbd>Space</kbd></dd>
+      <dt>Preview noise</dt><dd>Hover over a fence</dd>
       <dt>Hop or climb</dt><dd>Click a low or medium fence</dd>
       <dt>Enter or exit</dt><dd>Click a marked door</dd>
       <dt>Rotate</dt><dd><kbd>Q</kbd> <kbd>E</kbd></dd>
@@ -143,8 +172,10 @@
       <p>Open <b>•••</b> for zoom, Fit village and the eye button. Tap the eye to toggle all sight cones or tap a guard on the map to toggle one.</p>
       <p>In <b>•••</b>, tap a portrait or the van to see its actions. Tap a unit on the map to select it. Tap the map to walk or drive. Double-tap to run or drive fast.</p>
       <p>Choose a speed while moving to change it on the current route. When stopped, Run or Drive fast applies to the next destination only.</p>
-      <p>With either agent selected, tap a marked door to enter or exit, or a low or medium fence to cross it. Pause or resume in Settings.</p>
+      <p>With either agent selected, tap a door to enter or exit. Touch a low or medium fence to preview noise. Release to cross or drag to cancel. Pause or resume in Settings.</p>
     </div>
+    <p>Guards hear running within 6 m and turn toward the last step. Only the dog hears walking, crouch walking and crawling. Dashed rings show fence landing ranges. White ripples mark running, landings, barks and van startup.</p>
+    <p>An amber ear means suspicion. A red ear with ! means alert. Edge arrows point toward nearby steps or dog calls, even on mute.</p>
   </aside>
   <nav id="bearing" aria-label="Orientation" class="glass">
     <button id="north" aria-label="North">N</button>
