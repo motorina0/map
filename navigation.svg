@@ -10469,6 +10469,7 @@
      stroke-width="3"
      opacity="0.5"
      style="display:inline">
+    <polygon id="garden-lawn" data-action="allow" points="2790,2604 2880,2603 2914,2610 2938,2636 2988,2638 3022,2671 3066,2710 3050,2733 2980,2740 2940,2692 2810,2656" />
     <path
        id="northwest-canopy"
        data-action="allow"
@@ -10683,6 +10684,8 @@
        id="lane-junction"
        data-y="-0.044"
        points="2267,3184 2359,3181 2354,3200 2267,3203 " />
+    <!-- The scan rises and dips on the open snow. Match the clear approach on the west. -->
+    <polygon id="garden-ground" data-y="-0.041" points="2790,2604 2880,2603 2914,2610 2938,2636 2988,2638 3022,2671 3066,2710 3050,2733 2980,2740 2940,2692 2810,2656" />
     <!-- Interpolate the western field threshold between the measured rows at 3132 and 3144. -->
     <g id="western-field-grade" stroke="none">
       <rect x="1686" y="3134" width="2" height="2" data-y="-0.0452772" />
