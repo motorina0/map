@@ -325,6 +325,17 @@ uvec4 sceneAt(vec2 pixel, out uint kind) {
     return layersAt(pixel,depthAt(texel));
 }
 
+// Project the visible solid into the satellite grid. Its cell can be
+// different from the one under an actor's feet, especially at a fence.
+uint terrainAt(vec2 pixel, float depth, out vec2 cell, out float height) {
+    vec3 local = cameraAxes*vec3((pixel-imageCenter)/pixelsPerUnit,depth-centerDepth);
+    cell = gridCenter.xy+local.xz*gridCenter.w;
+    if (any(lessThan(cell,vec2(0))) || any(greaterThanEqual(cell,vec2(textureSize(terrain,0))))) return 0u;
+    uvec2 data = texelFetch(terrain,ivec2(cell),0).rg;
+    height = gridCenter.z+local.y-(elevation.x-float(data.r)*elevation.y);
+    return data.g;
+}
+
 // INSPECTOR
 // ACTORS
 
@@ -380,12 +391,9 @@ vec3 showSight(vec2 pixel, vec3 base) {
     uint kind;
     uvec4 layers = sceneAt(pixel,kind);
     if (kind == FLOOR || kind == SOLID || layers.r == 0u) return base;
-    vec3 local = cameraAxes*vec3((pixel-imageCenter)/pixelsPerUnit,float(layers.r)*depthStep-centerDepth);
-    vec2 cell = gridCenter.xy+local.xz*gridCenter.w;
-    if (any(lessThan(cell,vec2(0))) || any(greaterThanEqual(cell,vec2(textureSize(terrain,0))))) return base;
-    uvec2 data = texelFetch(terrain,ivec2(cell),0).rg;
-    if (data.g == 0u) return base;
-    float height = gridCenter.z+local.y-(elevation.x-float(data.r)*elevation.y);
+    vec2 cell;
+    float height;
+    if (terrainAt(pixel,float(layers.r)*depthStep,cell,height) == 0u) return base;
     float relativeHeight = abs(height)/max(guard0.w,guard1.w);
     if (relativeHeight >= .30) return base;
     // Intersect the local ground plane to avoid magnifying depth quantization
@@ -475,8 +483,20 @@ Hit modelSample(vec2 pixel, vec4 model, vec4 motion, int id, float scene,
     if (indoor) limit = kind == FLOOR ? floorT + .04 : min(limit,floorT + .04);
     float surfaceHeight = (limit-floorT)*cameraAxes[2].y;
     float reach = id == 6 ? .66 : .48+(agent ? .21*prone : 0.);
-    if (outdoorSurface && !indoor && id != 2 && scene > 0. && abs(surfaceHeight) < .22 && length(base.xz) < reach) {
-        limit = floorT + .04;
+    if (outdoorSurface && !indoor && id != 2 && scene > 0. && length(base.xz) < reach) {
+        if (abs(surfaceHeight) < .22) {
+            limit = floorT + .04;
+        } else if (agent && surfaceHeight >= .22 && surfaceHeight < .30) {
+            // Snow can straddle the cutoff on successive depth rows. Extend
+            // the foot plane only over low, walkable samples (flag bit 0).
+            vec2 cell;
+            float height;
+            uint flags = terrainAt(pixel,scene*depthStep,cell,height);
+            if ((flags & 1u) != 0u && abs(height) < .30*model.w) {
+                float fade = smoothstep(.85*reach,reach,length(base.xz));
+                limit = mix(floorT + .04,limit,fade);
+            }
+        }
     }
     if (outdoorSurface && id == 2 && scene > 0. && abs(surfaceHeight) < .22 &&
         abs(base.x) < .72 && abs(base.z) < 1.48) {
