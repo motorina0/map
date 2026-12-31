@@ -10469,6 +10469,8 @@
      stroke-width="3"
      opacity="0.5"
      style="display:inline">
+    <polygon id="circular-field-hedge" data-action="block" fill="#f23e50" stroke="#953227"
+       points="4145,3773 4180,3754 4240,3728 4330,3684 4430,3640 4475,3589 4485,3607 4447,3658 4343,3706 4252,3750 4180,3785 4156,3786" />
     <polygon id="garden-lawn" data-action="allow" points="2790,2604 2880,2603 2914,2610 2938,2636 2988,2638 3022,2671 3066,2710 3050,2733 2980,2740 2940,2692 2810,2656" />
     <path
        id="northwest-canopy"
@@ -10709,6 +10711,9 @@
        id="passage-bush"
        inkscape:label="Bush"
        inkscape:groupmode="layer">
+      <!-- The snowy approach runs beneath branches outside the end of the hedge. -->
+      <polygon id="circular-field-entrance" data-passage="bush" data-action="allow"
+         fill="#9135ff" stroke="#45038c" points="4100,3753 4180,3801 4180,3825 4100,3777" />
       <rect
          id="bush-template"
          inkscape:label="Bush template"
