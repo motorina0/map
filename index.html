@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="icon" href="/map/mark.svg">
   <title>Map6</title>
-  <script type="module" crossorigin src="/map/assets/index-DirTTOfD.js"></script>
-  <link rel="stylesheet" crossorigin href="/map/assets/index-BdVWjNac.css">
+  <script type="module" crossorigin src="/map/assets/index-DB-_LRGw.js"></script>
+  <link rel="stylesheet" crossorigin href="/map/assets/index-BeE3jRb0.css">
 </head>
 <body>
   <canvas tabindex="-1" aria-label="Village map" aria-busy="true"></canvas>
@@ -110,24 +110,35 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg>
       <span>Pause</span> <kbd>Space</kbd>
     </button>
-    <button id="sound" aria-label="Sound" aria-pressed="true" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M3 9h4l5-4v14l-5-4H3z"/>
-        <path class="waves" d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>
-        <path class="muted" d="m16 10 5 5m0-5-5 5"/>
-      </svg>
-      Sound <kbd>M</kbd><span class="switch" aria-hidden="true"></span>
-    </button>
-    <div class="volume" hidden>
-      <label for="music-volume">Music</label>
-      <output for="music-volume"></output>
-      <input id="music-volume" type="range" min="0" max="100">
-    </div>
-    <div class="volume" hidden>
-      <label for="effects-volume">Sound effects</label>
-      <output for="effects-volume"></output>
-      <input id="effects-volume" type="range" min="0" max="100">
-    </div>
+    <details id="sounds">
+      <summary>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 9h4l5-4v14l-5-4H3z"/>
+          <path class="waves" d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>
+          <path class="muted" d="m16 10 5 5m0-5-5 5"/>
+        </svg>
+        Sounds
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <button id="sound" aria-label="All sounds" aria-pressed="true" hidden>
+        All sounds <kbd>M</kbd><span class="switch" aria-hidden="true"></span>
+      </button>
+      <div class="volume" hidden>
+        <label for="music-volume">Music</label>
+        <output for="music-volume"></output>
+        <input id="music-volume" type="range" min="0" max="100">
+      </div>
+      <div class="volume" hidden>
+        <label for="voice-volume">Voices</label>
+        <output for="voice-volume"></output>
+        <input id="voice-volume" type="range" min="0" max="100">
+      </div>
+      <div class="volume" hidden>
+        <label for="effects-volume">Sound effects</label>
+        <output for="effects-volume"></output>
+        <input id="effects-volume" type="range" min="0" max="100">
+      </div>
+    </details>
     <button id="help" popovertarget="controls" title="Map controls (?)">
       <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M9 15h6"/></svg>
       Controls <kbd>?</kbd>
@@ -181,7 +192,7 @@
       <dt>Starting camera</dt><dd><kbd>Shift</kbd> + <kbd>Home</kbd></dd>
       <dt>Show one guard’s sight</dt><dd>Click the guard</dd>
       <dt>Toggle all guard sight cones</dt><dd><kbd>G</kbd></dd>
-      <dt>Hiker, Astrid, van</dt><dd><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dd>
+      <dt>Hiker, Astrid, Emil (van)</dt><dd><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dd>
       <dt>Select or hide hiker</dt><dd><kbd>C</kbd></dd>
       <dt>Select or hide van</dt><dd><kbd>V</kbd></dd>
       <dt>Walk or drive</dt><dd>Click</dd>
@@ -197,7 +208,7 @@
       <p>Tap the door icon above a parked van to board. Select a passenger and tap the ground to get out and walk there.</p>
       <p>Drag to pan and pinch to zoom. Tap N, E, S or W to change views. Tap the layers button to switch to satellite and back.</p>
       <p>Open <b>•••</b> and tap the eye to toggle all sight cones. Tap a guard on the map to toggle one.</p>
-      <p>In <b>•••</b>, tap a portrait or the van to see its actions. Tap a unit on the map to select it. Tap the map to walk or drive. Double-tap to run or drive fast.</p>
+      <p>In <b>•••</b>, tap a portrait (Emil drives the van) to see its actions. Tap a unit on the map to select it. Tap the map to walk or drive. Double-tap to run or drive fast.</p>
       <p>Choose a speed while moving to change it on the current route. When stopped, Run or Drive fast applies to the next destination only.</p>
       <p>With either agent selected, tap a door to enter or exit. Touch a low or medium fence to preview noise. Release to cross or drag to cancel. Pause or resume in Settings.</p>
     </div>
@@ -231,9 +242,13 @@
         <span class="face" aria-hidden="true"></span>
         <svg class="passenger" viewBox="0 0 24 24" aria-hidden="true"><use href="#van-symbol"/></svg><kbd aria-hidden="true">2</kbd>
       </button>
-      <button id="van" class="glass" hidden aria-controls="actor-actions" aria-expanded="false" aria-label="Surveillance van" aria-pressed="false" aria-keyshortcuts="3" title="Surveillance van (3)">
+      <button id="van" class="glass portrait" hidden aria-controls="actor-actions" aria-expanded="false" aria-label="Emil · Surveillance van" aria-pressed="false" aria-keyshortcuts="3" title="Emil · Surveillance van (3)">
+        <span class="face" aria-hidden="true"></span>
+        <span class="driver-bar" aria-hidden="true">
+          <svg viewBox="0 0 32 16"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M1 13V8l5-7h23q2 0 2 2v10h-3a4 4 0 0 0-8 0H11a4 4 0 0 0-8 0ZM7 3 4 8h6V3Z"/><circle cx="7" cy="13" r="2"/><circle cx="24" cy="13" r="2"/></svg>
+        </span>
         <kbd aria-hidden="true">3</kbd>
-        <svg id="van-symbol" viewBox="0 0 24 24"><path d="M4 18H2V9h13l5 2 2 4v3h-2m-5 0H9m6-9v5h6M8 9V6m-4-4a6 6 0 0 0 8 4L4 2Zm6 1 1-2"/><circle cx="6.5" cy="18" r="2.4"/><circle cx="17.5" cy="18" r="2.4"/></svg>
+        <svg hidden aria-hidden="true" id="van-symbol" viewBox="0 0 24 24"><path d="M4 18H2V9h13l5 2 2 4v3h-2m-5 0H9m6-9v5h6M8 9V6m-4-4a6 6 0 0 0 8 4L4 2Zm6 1 1-2"/><circle cx="6.5" cy="18" r="2.4"/><circle cx="17.5" cy="18" r="2.4"/></svg>
       </button>
       <div class="glass desktop">
         <button id="in" title="Zoom in (+)" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
