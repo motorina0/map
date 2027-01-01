@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="icon" href="/map/mark.svg">
   <title>Map6</title>
-  <script type="module" crossorigin src="/map/assets/index-CtWq0BLz.js"></script>
-  <link rel="stylesheet" crossorigin href="/map/assets/index-CLAlp7SA.css">
+  <script type="module" crossorigin src="/map/assets/index-kDEHxUKn.js"></script>
+  <link rel="stylesheet" crossorigin href="/map/assets/index-DBSPERcv.css">
 </head>
 <body>
   <canvas tabindex="-1" aria-label="Village map" aria-busy="true"></canvas>
@@ -52,6 +52,7 @@
       <g id="sound-ranges">
         <path class="range guard"/><path class="range dog"/>
       </g>
+      <path id="alarm-range" d=""/>
       <g id="ripples"></g>
     </svg>
     <div id="range-icons" hidden>
@@ -67,6 +68,12 @@
     <span></span>
   </div>
   <div id="doors" aria-hidden="true"></div>
+  <div id="car-lights" aria-hidden="true"></div>
+  <div id="alarm-hint" class="glass" hidden role="status"></div>
+  <button id="alarm" hidden aria-label="Kick car to trigger alarm" title="Kick car · 3 s delay · 25 m range">
+    <svg viewBox="0 0 24 24"><path d="M4 20v-3h16v3zM6 17v-6a6 6 0 0 1 12 0v6M12 1v1M3 4l2 2m14 0 2-2M1 11h2m18 0h2M10 10v3"/></svg>
+    <span hidden></span>
+  </button>
   <button id="board" hidden aria-label="Enter van" aria-keyshortcuts="B" title="Enter van (B) · Double-click to run">
     <svg viewBox="0 0 24 24"><path d="M10 7V3h11v18H10v-4M2 12h14m-4-4 4 4-4 4"/></svg>
   </button>
@@ -158,6 +165,7 @@
     <dl class="desktop">
       <dt>Unit actions</dt><dd>Hover or click icon</dd>
       <dt>Pause or resume</dt><dd><kbd>Space</kbd></dd>
+      <dt>Trigger a car alarm</dt><dd>Hover over a parked car and click the siren</dd>
       <dt>Preview noise</dt><dd>Hover over a fence</dd>
       <dt>Hop or climb</dt><dd>Click a low or medium fence</dd>
       <dt>Enter or exit</dt><dd>Click a marked door</dd>
@@ -183,6 +191,7 @@
       <dt>Center at 3×</dt><dd><kbd>F</kbd></dd>
     </dl>
     <div id="touch-help" class="mobile">
+      <p>Hold a parked car, then tap the siren to kick it. Move away within 3 seconds.</p>
       <p>Tap the door icon above a parked van to board. Select a passenger and tap the ground to get out and walk there.</p>
       <p>Drag to pan and pinch to zoom. Tap N, E, S or W to change views. Tap the layers button to switch to satellite and back.</p>
       <p>Open <b>•••</b> and tap the eye to toggle all sight cones. Tap a guard on the map to toggle one.</p>

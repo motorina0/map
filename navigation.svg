@@ -10469,6 +10469,14 @@
      stroke-width="3"
      opacity="0.5"
      style="display:inline">
+    <!-- Snow and paving beside parked vehicles, between bodywork and hedges. -->
+    <path id="north-parking" data-action="allow" d="M2257 1794 L2309 1770 2330 1772 2330 1804 2270 1828 Z"/>
+    <path id="north-track" data-action="allow" d="M2340 1750 L2364 1735 2364 1704 2400 1704 2530 1640 2540 1660 2460 1700 2390 1756 2340 1774 Z"/>
+    <path id="garage-drive" data-action="allow" d="M2500 2432 L2536 2407 2554 2427 2514 2450 Z M2697 2259 L2737 2242 2724 2190 2757 2152 2742 2136 2700 2181 Z"/>
+    <path id="garage-car" data-action="block" fill="#f23e50" d="M2730 2166 L2776 2137 2786 2153 2741 2181 Z"/>
+    <path id="hedge-parking" data-action="allow" d="M2243 2392 L2266 2377 2282 2386 2261 2403 Z"/>
+    <path id="south-parking" data-action="allow" d="M2133 3340 L2148 3338 2146 3367 2131 3367 Z"/>
+    <path id="east-parking" data-action="allow" d="M2513 3510 L2548 3530 2537 3541 2502 3519 Z"/>
     <polygon id="circular-field-hedge" data-action="block" fill="#f23e50" stroke="#953227"
        points="4145,3773 4180,3754 4240,3728 4330,3684 4430,3640 4475,3589 4485,3607 4447,3658 4343,3706 4252,3750 4180,3785 4156,3786" />
     <polygon id="garden-lawn" data-action="allow" points="2790,2604 2880,2603 2914,2610 2938,2636 2988,2638 3022,2671 3066,2710 3050,2733 2980,2740 2940,2692 2810,2656" />
@@ -10670,6 +10678,10 @@
      stroke-width="2"
      opacity="0.5"
      style="display:inline">
+    <polygon id="garage-side" data-y="-0.058" points="2716,2178 2720,2157 2740,2140 2750,2150 2730,2170 2730,2178"/>
+    <polygon id="north-parking-edge" data-y="-0.137" points="2306,1770 2326,1770 2326,1780 2306,1780"/>
+    <polygon
+       id="garage-step" data-y="-0.065" points="2722,2215 2740,2215 2740,2234 2722,2234" />
     <polygon
        id="road-under-tree-north"
        data-y="-0.056"
