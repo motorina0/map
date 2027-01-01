@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="icon" href="/map/mark.svg">
   <title>Map6</title>
-  <script type="module" crossorigin src="/map/assets/index-DB-_LRGw.js"></script>
-  <link rel="stylesheet" crossorigin href="/map/assets/index-BeE3jRb0.css">
+  <script type="module" crossorigin src="/map/assets/index-hgu0Zdnh.js"></script>
+  <link rel="stylesheet" crossorigin href="/map/assets/index-aYxgSw6X.css">
 </head>
 <body>
   <canvas tabindex="-1" aria-label="Village map" aria-busy="true"></canvas>
@@ -19,6 +19,7 @@
       <div class="brand"><img src="/map/mark.svg" alt="">Map6<span id="load-percent">0%</span></div>
       <div id="load-track" role="progressbar" aria-label="Loading Map6" aria-valuenow="0"><i></i></div>
       <small id="load-credit"></small>
+      <time class="build-time"></time>
     </div>
   </div>
   <button id="skip-intro" hidden aria-label="Skip intro"><span class="glass">Skip <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l11 7-11 7zM19 5v14"/></svg></span></button>
@@ -103,7 +104,7 @@
     </button>
   </div>
   <aside id="settings" class="glass" popover role="dialog" aria-labelledby="settings-title">
-    <h2 id="settings-title">Settings
+    <h2 id="settings-title"><span>Settings</span>
       <button class="dismiss" aria-label="Close settings" popovertarget="settings" popovertargetaction="hide">×</button>
     </h2>
     <button id="pause" aria-pressed="false">
@@ -170,7 +171,17 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10a8.6 8.6 0 1 1 1.7 7M3.5 4v6h6"/></svg>
       Restart
     </button>
+    <button id="reset-app" class="danger">Reset App</button>
   </aside>
+  <dialog id="reset-confirm" aria-labelledby="reset-title" aria-describedby="reset-description">
+    <h2 id="reset-title">Reset App?</h2>
+    <p id="reset-description">Clear saved settings and cached map files on this device? Map6 will reload and download the map again.</p>
+    <p role="alert" hidden>Some data could not be cleared. Check site storage permissions and try again.</p>
+    <div>
+      <button id="reset-cancel" autofocus>Cancel</button>
+      <button id="reset-confirmed" class="danger">Reset App</button>
+    </div>
+  </dialog>
   <aside id="controls" class="glass" popover role="dialog" aria-labelledby="controls-title">
     <h2 id="controls-title">Map controls
       <button class="dismiss" aria-label="Close controls" popovertarget="controls" popovertargetaction="hide">×</button>
@@ -192,8 +203,8 @@
       <dt>Starting camera</dt><dd><kbd>Shift</kbd> + <kbd>Home</kbd></dd>
       <dt>Show one guard’s sight</dt><dd>Click the guard</dd>
       <dt>Toggle all guard sight cones</dt><dd><kbd>G</kbd></dd>
-      <dt>Hiker, Astrid, Emil (van)</dt><dd><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dd>
-      <dt>Select or hide hiker</dt><dd><kbd>C</kbd></dd>
+      <dt>Fraser, Astrid, Emil (van)</dt><dd><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dd>
+      <dt>Select or hide Fraser</dt><dd><kbd>C</kbd></dd>
       <dt>Select or hide van</dt><dd><kbd>V</kbd></dd>
       <dt>Walk or drive</dt><dd>Click</dd>
       <dt>Run or drive fast</dt><dd>Double-click</dd>
@@ -208,13 +219,22 @@
       <p>Tap the door icon above a parked van to board. Select a passenger and tap the ground to get out and walk there.</p>
       <p>Drag to pan and pinch to zoom. Tap N, E, S or W to change views. Tap the layers button to switch to satellite and back.</p>
       <p>Open <b>•••</b> and tap the eye to toggle all sight cones. Tap a guard on the map to toggle one.</p>
-      <p>In <b>•••</b>, tap a portrait (Emil drives the van) to see its actions. Tap a unit on the map to select it. Tap the map to walk or drive. Double-tap to run or drive fast.</p>
+      <p>Tap the current portrait for actions. Use <b>•••</b> to choose another agent. Emil drives the van. Tap a unit on the map to select it. Tap the map to walk or drive. Double-tap to run or drive fast.</p>
       <p>Choose a speed while moving to change it on the current route. When stopped, Run or Drive fast applies to the next destination only.</p>
       <p>With either agent selected, tap a door to enter or exit. Touch a low or medium fence to preview noise. Release to cross or drag to cancel. Pause or resume in Settings.</p>
     </div>
     <p>Guards hear walking within 6 m and running within 7.8 m. They turn toward the last step. Only the dog hears crouch walking and crawling. Dashed rings show fence landing ranges. White ripples mark walking, running, landings, barks and van startup.</p>
     <p>An amber ear means suspicion. A red ear with ! means alert. Edge arrows point toward nearby steps or dog calls, even on mute.</p>
   </aside>
+  <div id="startup" class="glass" role="group" aria-label="Display mode">
+    <button id="start-fullscreen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+      Full Screen
+    </button>
+    <span class="divider"></span>
+    <button id="continue">Continue</button>
+    <span role="status" hidden>Full screen unavailable</span>
+  </div>
   <nav id="bearing" aria-label="Orientation" class="glass">
     <button id="north" aria-label="North">N</button>
     <button id="east" aria-label="East">E</button>
@@ -225,6 +245,9 @@
       <svg viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5zm0 4 9 5 9-5M3 16l9 5 9-5"/></svg>
     </button>
   </nav>
+  <button id="current-unit" class="glass mobile" hidden aria-controls="actor-actions" aria-expanded="false">
+    <span class="face" aria-hidden="true"></span>
+  </button>
   <button id="more" class="glass mobile" aria-label="Map tools" aria-controls="toolbar" aria-expanded="false" popovertarget="toolbar">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="4" d="M5 12h.01M12 12h.01M19 12h.01"/></svg>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
@@ -234,7 +257,7 @@
       <button id="sight" class="glass" hidden title="Show all guard sight cones (G)" aria-label="Guard sight cones" aria-pressed="false">
         <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.5"/></svg>
       </button>
-      <button id="hiker" class="glass portrait" hidden aria-controls="actor-actions" aria-expanded="false" aria-label="Hiker" aria-pressed="false" aria-keyshortcuts="1" title="Hiker (1)">
+      <button id="hiker" class="glass portrait" hidden aria-controls="actor-actions" aria-expanded="false" aria-label="Fraser" aria-pressed="false" aria-keyshortcuts="1" title="Fraser (1)">
         <span class="face" aria-hidden="true"></span>
         <svg class="passenger" viewBox="0 0 24 24" aria-hidden="true"><use href="#van-symbol"/></svg><kbd aria-hidden="true">1</kbd>
       </button>
@@ -297,7 +320,7 @@
     </div>
   </div>
   <div id="hiker-tip" class="glass" hidden>
-    <span id="placement" role="status">Click the map to place the hiker</span>
+    <span id="placement" role="status">Click the map to place Fraser</span>
   </div>
   <footer hidden><a id="source" target="_blank" rel="noopener"></a><span>·</span><a id="license" target="_blank" rel="noopener"></a></footer>
   </div>
